@@ -8,7 +8,7 @@ Starting with 0.5.0, the Arcane Kinetics name and Focusing Basin icon are shown 
 
 A **Minecraft 1.21.1 / NeoForge** addon connecting Create with Iron's Spells 'n Spellbooks. Cast mechanical spells, automate spell processing and scroll printing, and power Create networks with a black-hole reactor.
 
-**0.5.0 Beta**: [GitHub Releases](https://github.com/chenlly118/Arcane-Kinetics/releases) · [Modrinth](https://modrinth.com/project/create-spellbook) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/arcane-kinetics) · [Release notes](release/notes/0.5.0.md).
+**0.5.1 Beta**: [GitHub Releases](https://github.com/chenlly118/Arcane-Kinetics/releases) · [Modrinth](https://modrinth.com/project/create-spellbook) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/arcane-kinetics) · [Release notes](release/notes/0.5.1.md).
 
 ## Features
 
@@ -28,7 +28,7 @@ Create: Diesel Generators and Create: Wizardry unlock optional integrations. Thi
 
 ## Building
 
-With JDK 21, run `./gradlew --no-daemon build` (`gradlew.bat` on Windows). Dependencies download from public sources. Validate the main artifact with `python scripts/release_check.py --jar build/libs/create-spellbook-1.21.1-neoforge-0.5.0.jar`.
+With JDK 21, run `./gradlew --no-daemon build` (`gradlew.bat` on Windows). Dependencies download from public sources. Validate the main artifact with `python scripts/release_check.py --jar build/libs/create-spellbook-1.21.1-neoforge-0.5.1.jar`.
 
 ## Licensing
 

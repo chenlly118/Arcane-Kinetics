@@ -6,6 +6,7 @@ import com.simibubi.create.AllSoundEvents;
 import dev.createspellbook.*;
 import dev.createspellbook.block.ArcaneCrankBlockEntity;
 import dev.createspellbook.entity.MechanicalEntity;
+import dev.createspellbook.network.SpellCue;
 import dev.createspellbook.processing.*;
 import io.redspace.ironsspellbooks.api.config.DefaultConfig;
 import io.redspace.ironsspellbooks.api.config.SpellConfigManager;
@@ -104,7 +105,22 @@ public class IndustrialSpell extends AbstractSpell {
     }
     @Override public void onServerPreCast(Level level,int spellLevel,LivingEntity caster,MagicData data) {
         if(data!=null && kind.castType==CastType.CONTINUOUS) data.setAdditionalCastData(new ProcessingBudget(Balance.inputLimit(spellLevel,kind.maxLevel)));
+        if(kind==SpellKind.PRESS_BARRAGE)
+            SpellCue.send(caster,SpellCue.Kind.WIND,caster.position(),horizontalForward(caster),getEffectiveCastTime(spellLevel,caster));
+        if(kind==SpellKind.CRUSHING_WHEEL)
+            SpellCue.send(caster,SpellCue.Kind.ROLL_WIND,caster.position(),horizontalForward(caster),getEffectiveCastTime(spellLevel,caster));
         super.onServerPreCast(level,spellLevel,caster,data);
+    }
+    @Override public void onServerCastComplete(Level level,int spellLevel,LivingEntity caster,MagicData data,boolean cancelled) {
+        if(kind==SpellKind.FAN_SMELTING)
+            SpellCue.send(caster,SpellCue.Kind.COAST,caster.getEyePosition(),caster.getLookAngle(),0);
+        if(kind==SpellKind.PRESS_BARRAGE && cancelled)
+            SpellCue.send(caster,SpellCue.Kind.CANCEL,caster.position(),horizontalForward(caster),0);
+        if(kind==SpellKind.CRUSHING_WHEEL)
+            SpellCue.send(caster,SpellCue.Kind.ROLL_STOP,caster.position(),horizontalForward(caster),0);
+        if(kind==SpellKind.STRESS_DRIVE)
+            SpellCue.send(caster,SpellCue.Kind.DISENGAGE,caster.position(),horizontalForward(caster),0);
+        super.onServerCastComplete(level,spellLevel,caster,data,cancelled);
     }
     @Override public void onServerCastTick(Level level,int spellLevel,LivingEntity caster,MagicData data) {
         if(kind!=SpellKind.FAN_SMELTING || !(level instanceof ServerLevel server) || data==null) return;
@@ -118,6 +134,10 @@ public class IndustrialSpell extends AbstractSpell {
         Vec3 forward=caster.getLookAngle();
         double distance=Math.min(range(),origin.distanceTo(Targeting.block(caster,range()).getLocation()));
         FanAirflow.move(server,caster,origin,forward,distance);
+        if(Math.floorMod(server.getGameTime()+caster.getId(),3)==0) {
+            // Sample the actual clipped reach. A negative length indicates suction.
+            SpellCue.send(caster,SpellCue.Kind.FLOW,origin,forward,caster.isShiftKeyDown()?-distance:distance);
+        }
         for(double d=1;d<=distance && budget.remaining>0;d+=1.5)
             IndustrialProcessing.around(server,caster,origin.add(forward.scale(d)),1.4,IndustrialProcessing.Mode.BLAST,budget);
         // Empty windows cannot accumulate credits for a later burst.
@@ -184,16 +204,25 @@ public class IndustrialSpell extends AbstractSpell {
                     for(var target:level.getEntitiesOfClass(LivingEntity.class,new AABB(center,center).inflate(1.5)))
                         if(validTarget(caster,target)) DamageSources.applyDamage(target,damage,getDamageSource(caster));
                 }
-                case PRESS_BARRAGE -> barrage(server,caster,spellLevel,damage,budget);
+                case PRESS_BARRAGE -> {
+                    SpellCue.send(caster,SpellCue.Kind.RELEASE,caster.position(),horizontalForward(caster),0);
+                    barrage(server,caster,spellLevel,damage,budget);
+                }
                 case POWER_SAW -> MechanicalEntity.launch(caster,this,spellLevel,1,damage,Balance.SAW_SPEED.get()).processing(budget,range());
                 case STRESS_DRIVE -> {
                     var target=stressVictim(server,caster);
                     if(target!=null) {
                         var output=ArcaneCrankBlockEntity.output(spellLevel,getEntityPowerMultiplier(caster));
                         ServerSpellTasks.spin(server,caster,target,output.rpm());
+                        SpellCue.send(caster,SpellCue.Kind.DRIVE,target.getBoundingBox().getCenter(),new Vec3(0,1,0),output.rpm());
                     } else {
                         var crank=stressCrank(server,caster);
-                        if(crank!=null)crank.activate(spellLevel,getEntityPowerMultiplier(caster));
+                        if(crank!=null) {
+                            crank.activate(spellLevel,getEntityPowerMultiplier(caster));
+                            var face=crank.getBlockState().getValue(dev.createspellbook.block.ArcaneCrankBlock.FACING);
+                            SpellCue.send(caster,SpellCue.Kind.DRIVE,crank.getBlockPos().getCenter(),
+                                    Vec3.atLowerCornerOf(face.getNormal()),crank.getGeneratedSpeed());
+                        }
                     }
                 }
                 case BLAZE_INFUSION -> {
@@ -201,11 +230,14 @@ public class IndustrialSpell extends AbstractSpell {
                     if(Targeting.canInteract(server,caster,hit) && level.getBlockEntity(hit.getBlockPos()) instanceof BlazeBurnerBlockEntity burner
                             && burner.getBlockState().getValue(BlazeBurnerBlock.HEAT_LEVEL)!=BlazeBurnerBlock.HeatLevel.NONE) {
                         ((ArcaneHeat)burner).createSpellbook$heatFor(heatTicks(spellLevel,caster));
+                        SpellCue.send(caster,SpellCue.Kind.STOKE,hit.getBlockPos().getCenter(),caster.getLookAngle(),1);
                     } else {
                         var combat=RaycastBuilder.begin(level,caster).range((float)range()).checkForBlocks(true).bbInflation(.3f).build();
                         if(combat instanceof EntityHitResult entityHit && entityHit.getEntity() instanceof LivingEntity target && validTarget(caster,target)
-                                && DamageSources.applyDamage(target,damage,getDamageSource(caster)))
+                                && DamageSources.applyDamage(target,damage,getDamageSource(caster))) {
                             ServerSpellTasks.burn(caster,target,this,(float)(damage*Balance.BLAZE_DOT_SHARE.get()));
+                            SpellCue.send(caster,SpellCue.Kind.STOKE,target.getBoundingBox().getCenter(),caster.getLookAngle(),0);
+                        }
                     }
                 }
                 case FAN_SMELTING -> {
@@ -216,10 +248,14 @@ public class IndustrialSpell extends AbstractSpell {
                     for(double d=1;d<=distance;d+=1.5) {
                         FanAirflow.spawn(server,origin.add(forward.scale(d)));
                     }
+                    SpellCue.send(caster,SpellCue.Kind.HEAT,origin,forward,caster.isShiftKeyDown()?-distance:distance);
+                    int contacts=0;
                     for(var target:level.getEntitiesOfClass(LivingEntity.class,FanAirflow.bounds(origin,forward,distance))) {
                         if(!FanAirflow.reaches(server,caster,target,origin,forward,distance))continue;
                         DamageSources.applyDamage(target,damage,getDamageSource(caster));
                         FanAirflow.haunt(target);
+                        if(contacts++<3 && !(target instanceof dev.createspellbook.devices.SpellDeviceProbe))
+                            SpellCue.send(target,SpellCue.Kind.SEAR,target.getBoundingBox().getCenter(),forward,target.getBbWidth());
                     }
                 }
                 case CRUSHING_WHEEL -> MechanicalEntity.launch(caster,this,spellLevel,2,damage,Balance.WHEEL_SPEED.get()).processing(budget,range());
@@ -231,8 +267,11 @@ public class IndustrialSpell extends AbstractSpell {
                     MechanicalEntity.visual(caster,5,caster.position().subtract(caster.getLookAngle().scale(1.1)),20);
                 }
                 case ARCANE_DRILL -> MechanicalEntity.launch(caster,this,spellLevel,4,damage,Balance.DRILL_SPEED.get()).lifetime(range());
-                case BRASS_EXOSKELETON -> caster.addEffect(new MobEffectInstance(Content.EXOSKELETON,
-                        Balance.EXOSKELETON_SECONDS.get()*20,Balance.effectAmplifier(spellLevel),false,false,true));
+                case BRASS_EXOSKELETON -> {
+                    if(caster.addEffect(new MobEffectInstance(Content.EXOSKELETON,
+                            Balance.EXOSKELETON_SECONDS.get()*20,Balance.effectAmplifier(spellLevel),false,false,true)))
+                        SpellCue.send(caster,SpellCue.Kind.ARMOR,caster.position(),horizontalForward(caster),caster.getBbHeight());
+                }
                 case EJECTION_OVERLOAD -> EjectionOverload.cast(server,caster,spellLevel,this);
                 case MECHANIC -> MechanicHandler.cast(server,caster,spellLevel);
                 case MECHANICAL_MASTER -> MechanicalMasterHandler.cast(server,caster,spellLevel);

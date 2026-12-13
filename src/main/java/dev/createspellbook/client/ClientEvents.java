@@ -94,6 +94,7 @@ public final class ClientEvents {
         e.register(ModelResourceLocation.standalone(ArcaneModels.CRANK_HANDLE));
         e.register(ModelResourceLocation.standalone(ArcaneModels.PISTON_BODY));
         e.register(ModelResourceLocation.standalone(ArcaneModels.PRESS_BODY));
+        e.register(ModelResourceLocation.standalone(ArcaneModels.FAN_ROTOR));
         for(var location:ArcaneModels.BATCH2_MODELS) e.register(ModelResourceLocation.standalone(location));
         e.register(ModelResourceLocation.standalone(CreateSpellbook.id("item/scroll_mechanical")));
     }

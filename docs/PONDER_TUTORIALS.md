@@ -8,7 +8,7 @@
 
 | 入口物品 | 场景 ID | 内容 |
 |---|---|---|
-| 全部 9 种反应堆方块 | `black_hole_reactor_assembly` | 9³ 示例逐层搭建：机壳、玻璃、上下核心、控制器、三类接口、反应轴、外部动力与法力供给 |
+| 全部 9 种反应堆方块 | `black_hole_reactor_assembly` | 9³ 示例逐层搭建：机壳、玻璃、上下核心、控制器、三类接口、反应轴输出与法力供给 |
 | 全部 9 种反应堆方块 | `black_hole_reactor_operation` | 打开面板、法力与稳定质、启动、应力输出、坍缩物质、停机 |
 | 全部 9 种反应堆方块 | `black_hole_reactor_safety` | 失稳条件、增长速率、100% 阈值、修复窗口与失控后果 |
 | 奥术施法装置 | `arcane_casting_arm_setup` | 底部动力、侧面法力、卷轴配置、模式切换、置物台加工与冷却 |
@@ -27,9 +27,9 @@ Ponder 索引中的标签为 `create_spellbook:arcane_engineering`（奥术动�
 
 ## 结构快照
 
-- `black_hole_reactor.nbt`：9×9×9 有效反应堆，控制器朝南、反应轴朝西；外部西侧用可见的
-  创造马达驱动反应轴，东侧带法力储罐、泵和管道。旧版外置 `create:shaft`/`cogwheel`
-  依赖 Flywheel 渲染，在 PonderLevel 中不可见，因此改用有实体模型的马达。
+- `black_hole_reactor.nbt` 展示 9×9×9 的反应堆。控制器朝南，西侧的反应轴向外输出旋转动力。
+  齿轮箱仅用于演示下游连接，反应堆无需外接马达。东侧的储罐、泵和管道负责供应液态法力。
+  法力接口、稳定质端口和输出口可以分层安装。空手右键控制器打开面板，潜行时空手右键重新检测结构。
 - `arcane_casting_arm.nbt`：底部创造马达与竖直轴、右侧法力管线、顶部拉杆和置物台。
 - `focusing_basin.nbt`：开放内腔的聚魔盆、机械泵与单方块储罐。
 - `arcane_depot.nbt`：魔化置物台与正前方三格的施法装置、法力管线。

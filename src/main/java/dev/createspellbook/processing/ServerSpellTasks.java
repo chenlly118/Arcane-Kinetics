@@ -2,6 +2,7 @@ package dev.createspellbook.processing;
 
 import dev.createspellbook.*;
 import dev.createspellbook.spell.IndustrialSpell;
+import dev.createspellbook.network.SpellCue;
 import io.redspace.ironsspellbooks.damage.DamageSources;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
@@ -95,6 +96,7 @@ public final class ServerSpellTasks {
             if(!DamageSources.isFriendlyFireBetween(source,victim)) {
                 DamageSources.applyDamage(victim,damage,spell.getDamageSource(source));
                 level.sendParticles(ParticleTypes.FLAME,victim.getX(),victim.getY()+victim.getBbHeight()*.5,victim.getZ(),6,.2,.3,.2,.01);
+                SpellCue.send(victim,SpellCue.Kind.SCORCH,victim.getBoundingBox().getCenter(),new Vec3(0,1,0),pulses);
             }
             next+=Balance.BLAZE_DOT_INTERVAL.get(); return ++pulses>=3;
         }

@@ -10,6 +10,10 @@ public final class SpellNetworking {
     @SubscribeEvent public static void register(RegisterPayloadHandlersEvent event) {
         // Persistent reactor accident snapshots and authenticated menu telemetry.
         var registrar=event.registrar("14");
+        registrar.optional().playToClient(SpellCue.TYPE,SpellCue.CODEC,
+                (cue,context)->context.enqueueWork(()->dev.createspellbook.client.spell.SpellEffects.accept(cue)));
+        registrar.optional().playToClient(SpellCue.WORKSHOP,SpellCue.CODEC,
+                (cue,context)->context.enqueueWork(()->dev.createspellbook.client.spell.SpellEffects.accept(cue)));
         registrar.playToServer(WrenchModePayload.TYPE,WrenchModePayload.CODEC,(message,context)->context.enqueueWork(()->{
             if(context.player() instanceof net.minecraft.server.level.ServerPlayer player)
                 dev.createspellbook.item.EnchantedWrenchItem.selectMode(player,message.slot(),message.wrenchMode());

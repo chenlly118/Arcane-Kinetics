@@ -35,7 +35,8 @@ public final class GearMissileSpell extends AbstractSpell {
     }
     @Override public void onCast(Level level, int spellLevel, LivingEntity caster, CastSource source, MagicData data) {
         if (!level.isClientSide) {
-            MechanicalEntity.launch(caster, this, spellLevel, 0, (float)(getSpellPower(spellLevel, caster) * 0.5 * Balance.DAMAGE_SCALE.get()), Balance.GEAR_SPEED.get()).processing(null,Balance.GEAR_RANGE.get());
+            var gear=MechanicalEntity.launch(caster, this, spellLevel, 0, (float)(getSpellPower(spellLevel, caster) * 0.5 * Balance.DAMAGE_SCALE.get()), Balance.GEAR_SPEED.get()).processing(null,Balance.GEAR_RANGE.get());
+            gear.launchCue();
         }
         super.onCast(level, spellLevel, caster, source, data);
     }

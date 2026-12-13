@@ -167,11 +167,9 @@ def reactor_schematic():
     s.set(at(4, 0, 4), ENERGY_CORE)
     s.set(at(8, 4, 4), REACTOR_SHAFT, {'facing': 'west'})
 
-    # A visible creative motor drives the west-facing reactor shaft. Create's
-    # shaft/cogwheel renderers are Flywheel visuals and do not draw in a
-    # PonderLevel, so using them here made the external power connection look
-    # missing in the tutorial.
-    s.set((1, 5, 4), MOTOR, {'facing': 'east'}, {'id': 'create:motor', 'Speed': 256.0, 'NeedsSpeedUpdate': 1})
+    # The reactor is the source. A passive gearbox shows the output connection
+    # even without Flywheel visuals. The operation scene starts the rotation.
+    s.set((1, 5, 4), CREATE + 'gearbox', {'axis': 'y'})
 
     # External mana supply on the east face: tank -> vertical run -> pump -> interface.
     s.set((12, 1, 4), TANK, {'shape': 'window', 'top': 'true', 'bottom': 'true'}, tank_nbt())

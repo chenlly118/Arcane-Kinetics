@@ -4,6 +4,7 @@ import dev.createspellbook.Balance;
 import dev.createspellbook.Content;
 import dev.createspellbook.CreateSpellbook;
 import dev.createspellbook.entity.MechanicalEntity;
+import dev.createspellbook.network.SpellCue;
 import dev.createspellbook.processing.ServerSpellTasks;
 import io.redspace.ironsspellbooks.damage.DamageSources;
 import net.minecraft.core.particles.ParticleTypes;
@@ -40,6 +41,7 @@ public final class MechanicalMasterHandler {
         caster.addEffect(new MobEffectInstance(Content.MECHANICAL_MASTER_EFFECT,
                 Balance.MASTER_DURATION_SECONDS.get()*20,Balance.effectAmplifier(spellLevel),false,false,true));
         startTicker(level,caster);
+        SpellCue.send(caster,SpellCue.Kind.MASTER,caster.position(),IndustrialSpell.horizontalForward(caster),caster.getBbHeight());
     }
 
     /** One repeating server task per buffed player; it stops on death, expiry or unload. */
@@ -206,9 +208,15 @@ public final class MechanicalMasterHandler {
             if(!validFlightTarget(level,player,target,contact) || damage<=0) return;
             boolean success=ServerSpellTasks.authorizedHit(target,(float)damage,
                     Content.MECHANICAL_MASTER.get().getDamageSource(visual!=null?visual:player,player));
+            if(success && visual!=null)toolContact(visual,target);
             if(after!=null) after.accept(success);
         });
     }
+    private static void toolContact(MechanicalEntity visual,LivingEntity target) {
+        Vec3 at=visual.kind()==MechanicalEntity.MASTER_PRESS?visual.position():target.getBoundingBox().getCenter();
+        SpellCue.send(visual,SpellCue.Kind.TOOL_HIT,at,visual.castDirection(),visual.kind());
+    }
+
     private static boolean validFlightTarget(ServerLevel level,ServerPlayer player,LivingEntity target,Vec3 contact) {
         double radius=Balance.MASTER_RADIUS.get();
         return player.isAlive() && !player.isRemoved() && player.level()==level
@@ -234,6 +242,7 @@ public final class MechanicalMasterHandler {
             boolean success=authorized
                     ? ServerSpellTasks.authorizedHit(target,(float)damage,source)
                     : DamageSources.applyDamage(target,(float)damage,source);
+            if(success && visual!=null)toolContact(visual,target);
             if(after!=null) after.accept(success);
         });
     }

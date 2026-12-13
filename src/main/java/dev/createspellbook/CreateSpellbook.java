@@ -14,6 +14,7 @@ public final class CreateSpellbook {
 
     public CreateSpellbook(IEventBus bus, ModContainer container) {
         Content.register(bus);
+        dev.createspellbook.spell.SpellSounds.register(bus);
         dev.createspellbook.processing.SpellScrollIngredient.register(bus);
         dev.createspellbook.devices.DeviceContent.register(bus);
         dev.createspellbook.utility.UtilityContent.init(bus);

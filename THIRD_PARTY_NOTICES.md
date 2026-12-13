@@ -1,4 +1,4 @@
-# Third-party notices — Arcane Kinetics 0.3.0
+# Third-party notices — Arcane Kinetics
 
 The author confirmed asset redistribution rights and approved the MIT public
 release on 2026-10-30. The MIT file covers material the author is entitled to
@@ -12,7 +12,7 @@ Reserved. Create 6.0.9 is installed separately, with its bundled Ponder,
 Flywheel and Registrate libraries. The addon uses Create APIs, parent models,
 native partials, connected textures and runtime palette/resource references.
 
-The current Focusing Basin replaces the former baked Create recolor. Its
+The 0.3.0 Focusing Basin replaced the former baked Create recolor. Its
 graphite/brass atlas, purple inlays, particle tile and 25-cuboid open shell are
 independently drawn/authored in `scripts/generate_basin_texture.py`, guided by
 the user's retired-machine design board. The generator does not read upstream
@@ -136,6 +136,14 @@ and the blood fluid reference that mod's existing registrations.
 
 The Healing Station and Crimson Executioner entries above describe historical
 releases. Both machines and their assets were removed in 0.4.12.
+
+## Mechanical spell effects and artwork in 0.5.1
+
+The new sounds are synthesized from oscillators, envelopes and filtered noise
+in `scripts/spell_audio.py` without external samples. The additional effects
+use the installed Create and Minecraft particle systems. The spell and status
+icons, updated reactor cores, Focusing Basin, handbook and reactor item art
+are authored for this project. Their pixel and model sources are in `scripts/`.
 
 ## Gradle wrapper
 

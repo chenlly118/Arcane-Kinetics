@@ -121,14 +121,14 @@ public final class PonderTexts {
         add(helper, REACTOR_ASSEMBLY_FLOOR, "先铺底层：十二条棱边使用奥术机壳，能量核心放在底面中央。");
         add(helper, REACTOR_ASSEMBLY_ENERGY_CORE, "能量核心放在底面中央，或紧贴底面内侧。");
         add(helper, REACTOR_ASSEMBLY_WALLS, "逐层围出四壁，非棱边可以换成强化玻璃。");
-        add(helper, REACTOR_ASSEMBLY_CONTROLLER, "控制器装在侧面并朝外；同层留出法力、稳定质和输出接口。");
+        add(helper, REACTOR_ASSEMBLY_CONTROLLER, "在侧面安装一个朝外的控制器。法力接口、稳定质端口和输出口各装至少一个。");
         add(helper, REACTOR_ASSEMBLY_MANA, "法力接口负责输入液态法力，多个接口共享同一储罐。");
         add(helper, REACTOR_ASSEMBLY_STABILIZER, "稳定质端口只接受黑洞稳定质，燃料会从这里补进反应器。");
         add(helper, REACTOR_ASSEMBLY_OUTPUT, "输出口只导出坍缩物质，接上漏斗或物流就能取走。");
         add(helper, REACTOR_ASSEMBLY_ROOF, "继续向上封顶。");
         add(helper, REACTOR_ASSEMBLY_REACTION_CORE, "封顶后，把反应核心装在顶面中央，与底面能量核心配对。");
-        add(helper, REACTOR_ASSEMBLY_SHAFT, "侧面装一个反应轴，轴口朝外，用马达或动力网络驱动。");
-        add(helper, REACTOR_ASSEMBLY_CHECK, "接好外部法力与动力后，空手右键控制器检测结构并打开面板。");
+        add(helper, REACTOR_ASSEMBLY_SHAFT, "在侧面安装一个朝外的反应轴。反应器通过它向动力网络输出旋转动力。");
+        add(helper, REACTOR_ASSEMBLY_CHECK, "空手右键控制器打开面板。潜行时空手右键可重新检测结构。");
 
         // Operation
         add(helper, REACTOR_OPERATION_PANEL, "结构成立后，右键控制器打开面板。");

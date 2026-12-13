@@ -1,0 +1,229 @@
+# Mechanist's dividers. Each symbol is a hand-placed texel.
+# Swatches run from leather / steel to brass / amethyst / ribbon / paper.
+[palette]
+_ 171522
+0 211d32
+1 292944
+2 353862
+3 494d81
+4 61679b
+s 393642
+t 5a5860
+u 888793
+v b4b9c0
+w e2e2da
+a 462628
+b 76412f
+c a65e37
+d d99248
+e f7bc61
+f ffe696
+g fff9d4
+h 603d90
+i 9250d4
+j cb88ff
+k f5d6ff
+o 653047
+r ad3539
+R f36140
+p 90705b
+q ceab7d
+x ecd5a3
+y fff2ca
+
+[icon]
+........aba.....
+......bdeeca....
+....bdee332db...
+..bdfe223332eb..
+.bee4320fd311cb.
+afe222dfkjd21ec.
+ce321deijhdc2ffa
+av31ef02d01eeedb
+sws1deeeffec1ac0
+bpxu1v0121upqxfb
+cRqxqt110pqyyec.
+brbxyypqxxqdb0..
+.a0deyxqqcb0....
+...adqqcb0......
+....bed0........
+.....aa.........
+
+[front 0 0]
+313333333fee
+312222222dcc
+312221122221
+fe22feed2221
+cc22ekjd2221
+1122djid2221
+3122e11d2211
+312ee11dd211
+312e2222d211
+31feeeeeed11
+fe2v1111v221
+cc2u2222u221
+312222222221
+312222222eed
+111111111ccc
+
+[back 12 0]
+fee333333313
+dcc222222213
+122222222213
+1221111222fe
+1213333122cc
+121222212211
+111222212213
+111222212213
+111222212213
+121222212213
+1212222122fe
+1212222122cc
+122111122213
+eed222222213
+ccc111111111
+
+[spine 24 0]
+3333
+2333
+2333
+effe
+cddc
+1222
+2333
+2333
+2333
+2333
+effe
+cddc
+1222
+2333
+1111
+
+[fore_edge 28 0]
+qq
+qx
+xx
+xx
+xx
+xx
+qq
+qq
+xx
+xx
+xx
+xx
+qx
+qq
+
+[cover_ends 30 0]
+ee
+dd
+11
+22
+22
+22
+11
+11
+11
+22
+22
+22
+22
+dd
+cc
+
+[cover_edges 0 15]
+313333333eee
+313333333eee
+111111111ccc
+111111111ccc
+
+[page_edges 0 19]
+qxxxxxxxxq
+qxxxxxxxxq
+qqqqqqqqqq
+qqqqqqqqqq
+
+[ribbon 10 19]
+ro
+Rr
+Rr
+ro
+
+[clasp_top 12 15]
+ec
+ec
+ec
+ec
+
+[band 12 19]
+efffe
+cdddc
+
+[strap 17 19]
+fee
+dvd
+ccc
+
+[catch 20 19]
+eeee
+duud
+cccc
+
+[shoe 24 19]
+eee
+ddd
+ccc
+
+[paper_stop 27 19]
+eee
+ddd
+ccc
+
+[hinge_cap 12 22]
+eee
+eee
+eee
+eee
+eee
+
+[ferrule 15 22]
+ffff
+dddd
+cccc
+cccc
+cccc
+
+[scale 19 22]
+ffeeeeee
+dddddddd
+cccccccc
+
+[tab_back 8 27]
+or
+rR
+rR
+or
+
+[lining 0 23]
+333333333333
+333333333333
+111111111111
+111111111111
+
+[hinge_end 27 22]
+fee
+cdd
+
+[metal_edge 5 27]
+eee
+ccc
+eee
+ccc
+
+[edge_tab 10 27]
+ro
+ro
+ro
+oo

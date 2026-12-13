@@ -3,6 +3,7 @@ package dev.createspellbook.entity;
 import com.simibubi.create.AllSoundEvents;
 import dev.createspellbook.Content;
 import dev.createspellbook.Balance;
+import dev.createspellbook.network.SpellCue;
 import dev.createspellbook.devices.*;
 import dev.createspellbook.processing.DrillMining;
 import dev.createspellbook.processing.IndustrialProcessing;
@@ -77,6 +78,9 @@ public final class MechanicalEntity extends Projectile {
         return entity;
     }
     public int kind() { return entityData.get(KIND); }
+    public void launchCue() {
+        SpellCue.send(this,SpellCue.Kind.LAUNCH,position(),getDeltaMovement(),0);
+    }
     /** Independent of Projectile.lerpMotion: a stationary spawn's zero motion resets vanilla rotation. */
     public Vec3 castDirection() { var d=entityData.get(DIRECTION);return new Vec3(d.x,d.y,d.z); }
     public float visualAge(float partial) { return Math.max(0,level().getGameTime()-entityData.get(START)+partial); }
@@ -129,7 +133,10 @@ public final class MechanicalEntity extends Projectile {
         super.tick();
         Vec3 start = position(), end = start.add(getDeltaMovement());
         if (!level().isClientSide) {
-            if (--life <= 0 || getOwner() == null || !getOwner().isAlive() || !level().hasChunkAt(blockPosition())) { discard(); return; }
+            if (--life <= 0 || getOwner() == null || !getOwner().isAlive() || !level().hasChunkAt(blockPosition())) {
+                if(kind()==0)SpellCue.send(this,SpellCue.Kind.EXPIRE,start,getDeltaMovement(),0);
+                discard(); return;
+            }
             if(kind()==3 || kind()==5 || kind()>=EJECTOR) return;
             if(kind()==BARRAGE) { tickPress();return; }
             if(!level().hasChunkAt(net.minecraft.core.BlockPos.containing(end))) { discard(); return; }
@@ -137,7 +144,10 @@ public final class MechanicalEntity extends Projectile {
             if(kind()==2) {
                 Vec3 velocity=getDeltaMovement();
                 move(MoverType.SELF,velocity);
-                if(horizontalCollision) { discard(); return; }
+                if(horizontalCollision) {
+                    SpellCue.send(this,SpellCue.Kind.CRUSH,position().add(velocity.normalize().scale(.69)),velocity.reverse(),1);
+                    discard(); return;
+                }
                 end=position();
                 setDeltaMovement(velocity.x,onGround()?0:Math.max(-.6,velocity.y-.08),velocity.z);
                 if(budget!=null && getOwner() instanceof LivingEntity caster)
@@ -157,6 +167,10 @@ public final class MechanicalEntity extends Projectile {
             if (!deviceContact && block.getType() != HitResult.Type.MISS) {
                 if(kind()==1 && getOwner() instanceof ServerPlayer player && block instanceof BlockHitResult hit)
                     ServerSpellTasks.fell(player,hit.getBlockPos());
+                if (!isRemoved() && kind()==0 && block instanceof BlockHitResult surface)
+                    SpellCue.send(this,SpellCue.Kind.CONTACT,end,Vec3.atLowerCornerOf(surface.getDirection().getNormal()),0);
+                if(kind()==1 && block instanceof BlockHitResult cut)
+                    SpellCue.send(this,SpellCue.Kind.CUT,end,Vec3.atLowerCornerOf(cut.getDirection().getNormal()),1);
                 impactSound(end); discard();
             }
         }
@@ -177,7 +191,10 @@ public final class MechanicalEntity extends Projectile {
                 mined|=DrillMining.mine(player,pos,spellLevel);
             }
         }
-        if(mined) drillImpact(end);
+        if(mined) {
+            drillImpact(end);
+            SpellCue.send(this,SpellCue.Kind.BORE,end,getDeltaMovement().reverse(),1);
+        }
         setPos(end);
     }
     private void tickPress() {
@@ -204,6 +221,7 @@ public final class MechanicalEntity extends Projectile {
             IndustrialProcessing.around((net.minecraft.server.level.ServerLevel)level(),caster,position(),
                     Balance.PRESS_RADIUS.get(),IndustrialProcessing.Mode.PRESS,budget);
         AllSoundEvents.MECHANICAL_PRESS_ACTIVATION.playOnServer(level(),blockPosition(),1.3f,.8f);
+        SpellCue.send(this,SpellCue.Kind.STRIKE,position(),castDirection(),radius);
     }
     private void hitTargets(Vec3 start,Vec3 end,double radius) {
             List<LivingEntity> targets = level().getEntitiesOfClass(LivingEntity.class, new AABB(start, end).inflate(radius+.2),
@@ -221,8 +239,17 @@ public final class MechanicalEntity extends Projectile {
                     lastHits.put(target.getUUID(), tickCount);
                     if(kind()==2) target.knockback(1.25,-getDeltaMovement().x,-getDeltaMovement().z);
                     if(kind()==DRILL) drillImpact(target.position());
+                    if(kind()==1 || kind()==2 || kind()==DRILL) {
+                        Vec3 contact=target.getBoundingBox().clip(start,end).orElseGet(()->target.getBoundingBox().getCenter());
+                        SpellCue.send(this,kind()==1?SpellCue.Kind.CUT:kind()==2?SpellCue.Kind.CRUSH:SpellCue.Kind.BORE,
+                                contact,getDeltaMovement().reverse(),0);
+                    }
                 }
-                if(kind()==0) { impactSound(target.position()); discard(); break; }
+                if(kind()==0) {
+                    Vec3 contact=target.getBoundingBox().clip(start,end).orElseGet(()->target.getBoundingBox().getCenter());
+                    SpellCue.send(this,SpellCue.Kind.CONTACT,contact,getDeltaMovement().reverse(),1);
+                    impactSound(target.position()); discard(); break;
+                }
             }
     }
     private void impactSound(Vec3 at) {

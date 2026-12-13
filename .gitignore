@@ -49,6 +49,12 @@ scripts/*
 !scripts/generate_ponder_schematics.py
 !scripts/generate_ponder_lang.py
 !scripts/ponder_nbt.py
+!scripts/spell_icons.py
+!scripts/spell_audio.py
+!scripts/generate_handbook_art.py
+!scripts/handbook_dividers.pixels
+!scripts/validate_handbook_resources.py
+!scripts/reactor_item_art.py
 src/main/java/dev/createspellbook/gametest/
 src/gametest/
 

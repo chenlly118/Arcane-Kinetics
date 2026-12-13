@@ -1,0 +1,140 @@
+{
+  "gear_release": {
+    "subtitle": "subtitles.create_spellbook.gear_release",
+    "sounds": [
+      "create_spellbook:spell/gear_release"
+    ]
+  },
+  "gear_flight": {
+    "subtitle": "subtitles.create_spellbook.gear_flight",
+    "sounds": [
+      "create_spellbook:spell/gear_flight"
+    ]
+  },
+  "gear_hit": {
+    "subtitle": "subtitles.create_spellbook.gear_hit",
+    "sounds": [
+      "create_spellbook:spell/gear_hit"
+    ]
+  },
+  "fan_open": {
+    "subtitle": "subtitles.create_spellbook.fan_open",
+    "sounds": [
+      "create_spellbook:spell/fan_open"
+    ]
+  },
+  "fan_flow": {
+    "subtitle": "subtitles.create_spellbook.fan_flow",
+    "sounds": [
+      "create_spellbook:spell/fan_flow"
+    ]
+  },
+  "fan_heat": {
+    "subtitle": "subtitles.create_spellbook.fan_heat",
+    "sounds": [
+      "create_spellbook:spell/fan_heat"
+    ]
+  },
+  "fan_reverse": {
+    "subtitle": "subtitles.create_spellbook.fan_reverse",
+    "sounds": [
+      "create_spellbook:spell/fan_reverse"
+    ]
+  },
+  "fan_close": {
+    "subtitle": "subtitles.create_spellbook.fan_close",
+    "sounds": [
+      "create_spellbook:spell/fan_close"
+    ]
+  },
+  "press_wind": {
+    "subtitle": "subtitles.create_spellbook.press_wind",
+    "sounds": [
+      "create_spellbook:spell/press_wind"
+    ]
+  },
+  "press_release": {
+    "subtitle": "subtitles.create_spellbook.press_release",
+    "sounds": [
+      "create_spellbook:spell/press_release"
+    ]
+  },
+  "press_hit": {
+    "subtitle": "subtitles.create_spellbook.press_hit",
+    "sounds": [
+      "create_spellbook:spell/press_hit"
+    ]
+  },
+  "saw_spin": {
+    "subtitle": "subtitles.create_spellbook.saw_spin",
+    "sounds": [
+      "create_spellbook:spell/saw_spin"
+    ]
+  },
+  "saw_bite": {
+    "subtitle": "subtitles.create_spellbook.saw_bite",
+    "sounds": [
+      "create_spellbook:spell/saw_bite"
+    ]
+  },
+  "drill_turn": {
+    "subtitle": "subtitles.create_spellbook.drill_turn",
+    "sounds": [
+      "create_spellbook:spell/drill_turn"
+    ]
+  },
+  "mill_roll": {
+    "subtitle": "subtitles.create_spellbook.mill_roll",
+    "sounds": [
+      "create_spellbook:spell/mill_roll"
+    ]
+  },
+  "ratchet": {
+    "subtitle": "subtitles.create_spellbook.ratchet",
+    "sounds": [
+      "create_spellbook:spell/ratchet"
+    ]
+  },
+  "stoke": {
+    "subtitle": "subtitles.create_spellbook.stoke",
+    "sounds": [
+      "create_spellbook:spell/stoke"
+    ]
+  },
+  "spring": {
+    "subtitle": "subtitles.create_spellbook.spring",
+    "sounds": [
+      "create_spellbook:spell/spring"
+    ]
+  },
+  "piston_air": {
+    "subtitle": "subtitles.create_spellbook.piston_air",
+    "sounds": [
+      "create_spellbook:spell/piston_air"
+    ]
+  },
+  "plate_lock": {
+    "subtitle": "subtitles.create_spellbook.plate_lock",
+    "sounds": [
+      "create_spellbook:spell/plate_lock"
+    ]
+  },
+  "arm_servo": {
+    "subtitle": "subtitles.create_spellbook.arm_servo",
+    "sounds": [
+      "create_spellbook:spell/arm_servo"
+    ]
+  },
+  "claw_snap": {
+    "subtitle": "subtitles.create_spellbook.claw_snap",
+    "sounds": [
+      "create_spellbook:spell/claw_snap"
+    ]
+  },
+  "master_start": {
+    "subtitle": "subtitles.create_spellbook.master_start",
+    "sounds": [
+      "create_spellbook:spell/master_start"
+    ]
+  }
+}

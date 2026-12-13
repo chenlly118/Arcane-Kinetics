@@ -4,6 +4,7 @@ import dev.createspellbook.Balance;
 import dev.createspellbook.Content;
 import dev.createspellbook.CreateSpellbook;
 import dev.createspellbook.network.MechanicSwingPayload;
+import dev.createspellbook.network.SpellCue;
 import dev.createspellbook.processing.ServerSpellTasks;
 import io.redspace.ironsspellbooks.damage.DamageSources;
 import io.redspace.ironsspellbooks.damage.SpellDamageSource;
@@ -33,6 +34,7 @@ public final class MechanicHandler {
         caster.removeEffect(Content.MECHANIC_EFFECT);
         caster.addEffect(new MobEffectInstance(Content.MECHANIC_EFFECT,Balance.MECHANIC_SECONDS.get()*20,
                 Balance.effectAmplifier(spellLevel),false,true,true));
+        SpellCue.send(caster,SpellCue.Kind.ASSEMBLE,armOrigin(caster.position(),caster.yBodyRot),IndustrialSpell.horizontalForward(caster),0);
     }
 
     @SubscribeEvent public static void melee(LivingDamageEvent.Post event) {
@@ -69,7 +71,8 @@ public final class MechanicHandler {
                 || player.getEffect(Content.MECHANIC_EFFECT)==null) return;
         Vec3 aim=target.getBoundingBox().getCenter();
         var spell=Content.MECHANIC.get();
-        ServerSpellTasks.authorizedHit(target,damage,spell.getDamageSource(player,player));
+        if(ServerSpellTasks.authorizedHit(target,damage,spell.getDamageSource(player,player)))
+            SpellCue.send(player,SpellCue.Kind.CLAW,aim,aim.subtract(armOrigin(player.position(),player.yBodyRot)),0);
         level.sendParticles(ParticleTypes.CRIT,aim.x,aim.y,aim.z,7,.25,.25,.25,.05);
     }
     private MechanicHandler() {}

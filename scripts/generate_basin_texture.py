@@ -1,197 +1,346 @@
-"""Hand-drawn graphite/brass Focusing Basin atlas and authored cuboid model.
+"""Hand-drawn 16x16 dark-iron & brass Focusing Basin textures and voxel model.
 
-All pixels are drawn below. The user design board is a visual reference only;
-neither the board nor dependency bitmaps/models are read by this generator.
+All pixels and cuboid coordinates are authored directly below at vanilla 16x16
+pixel density (1 texel = 1/16 block) with four-way symmetrical 4x4 protruding
+square brass side clasps and an unobstructed [2..14] interior fluid cavity.
 """
 from pathlib import Path
-import hashlib
 import json
-import sys
-from PIL import Image, ImageDraw
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'src/main/resources/assets/create_spellbook'
-ART = ROOT / 'art/focusing-basin-030'
-TILES = {'front': (0, 0), 'side': (1, 0), 'back': (2, 0), 'inner': (3, 0),
-         'floor': (0, 1), 'bottom': (1, 1), 'brass': (2, 1), 'rim': (3, 1),
-         'post': (0, 2), 'foot': (1, 2), 'clasp': (2, 2), 'trim': (3, 2)}
-IRON = ['#242329', '#2c2a31', '#34323b', '#3d3a45', '#494550', '#585260', '#6d6573']
-BRASS = ['#493324', '#68462a', '#875a30', '#a87338', '#bf8b48', '#d6a560', '#ecd18c']
-VIOLET = ['#34233e', '#49305c', '#674080', '#8d4eb0', '#b06cdf']
+
+PALETTE = {
+    '.': (0, 0, 0, 0),
+    # Dark Graphite-Violet Cauldron Iron
+    'd0': '#1b1921',
+    'd1': '#24222c',
+    'd2': '#2e2b38',
+    'd3': '#393445',
+    'd4': '#453f53',
+    'd5': '#534c63',
+    'd6': '#655d78',
+    # Forged Brass
+    'b0': '#362211',
+    'b1': '#52351b',
+    'b2': '#764d28',
+    'b3': '#9d6937',
+    'b4': '#c38a49',
+    'b5': '#dfac60',
+    'b6': '#f5d184',
+    # Arcane Violet Inlays
+    'p0': '#342147',
+    'p1': '#513170',
+    'p2': '#7a47aa',
+    'p3': '#a564de',
+    'p4': '#cf93fa',
+}
 
 
-def write(path, value):
+def rgba(value):
+    if isinstance(value, tuple):
+        return value
+    h = value.lstrip('#')
+    return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), 255)
+
+
+def grid_image(rows):
+    if len(rows) != 16:
+        raise ValueError(f'Expected 16 rows, got {len(rows)}')
+    image = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    pixels = []
+    for row in rows:
+        tokens = row.split()
+        if len(tokens) != 16:
+            raise ValueError(f'Expected 16 columns, got {len(tokens)}: {row}')
+        pixels.extend(rgba(PALETTE[token]) for token in tokens)
+    image.putdata(pixels)
+    return image
+
+
+def write_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
-def metal_tile(kind):
-    image = Image.new('RGBA', (32, 32), IRON[2])
-    d = ImageDraw.Draw(image)
-    # Explicit staggered plate courses, in small, low-contrast pixel groups.
-    for y, offset in [(0, 0), (8, 7), (16, 2), (24, 11)]:
-        d.rectangle((0, y, 31, y + 1), fill=IRON[1])
-        d.line((offset, y + 2, offset, min(31, y + 7)), fill=IRON[3])
-    for box, shade in [((3, 4, 9, 5), 3), ((17, 3, 25, 4), 4), ((10, 9, 20, 10), 3),
-                       ((2, 14, 6, 15), 1), ((22, 13, 29, 15), 3), ((5, 19, 12, 21), 3),
-                       ((17, 20, 25, 21), 1), ((9, 27, 17, 28), 3)]:
-        d.rectangle(box, fill=IRON[shade])
-    if kind in ('front', 'side', 'back'):
-        d.rectangle((2, 3, 29, 4), fill=IRON[4])
-        d.line((3, 5, 28, 5), fill=IRON[0])
-        d.rectangle((2, 24, 29, 26), fill=BRASS[1])
-        d.line((3, 24, 28, 24), fill=BRASS[4])
-        d.line((3, 27, 28, 27), fill=IRON[0])
-        for x in [5, 26]:
-            d.rectangle((x, 6, x + 1, 23), fill=IRON[0])
-            d.line((x, 7, x, 21), fill=IRON[4])
-        # Small embedded arcane inclusions; leave the central panel calm.
-        for x, y, length in ([(6, 19, 4), (24, 18, 3)] if kind != 'back' else [(8, 21, 2), (22, 21, 2)]):
-            d.rectangle((x, y, x + 1, y + length), fill=VIOLET[2])
-            d.point((x, y + 1), fill=VIOLET[4])
-        for x, y in [(9, 7), (22, 7), (9, 23), (22, 23)]:
-            d.point((x, y), fill=IRON[5])
-            d.point((x + 1, y + 1), fill=IRON[0])
-    if kind == 'inner':
-        d.rectangle((0, 0, 31, 3), fill=IRON[1])
-        d.line((0, 4, 31, 4), fill=IRON[4])
-        for x, y in [(4, 22), (12, 25), (23, 23), (28, 26)]:
-            d.rectangle((x, y, x + 1, y + 2), fill=VIOLET[1])
-            d.point((x, y), fill=VIOLET[2])
-    if kind == 'floor':
-        d.rectangle((3, 3, 28, 28), outline=IRON[0], width=2)
-        d.rectangle((5, 5, 26, 26), outline=VIOLET[1])
-        # Inlaid stepped diamond rather than a painted imitation liquid.
-        points = [(16, 7), (24, 15), (24, 17), (17, 24), (15, 24), (7, 16), (7, 15), (15, 7)]
-        d.line(points + [points[0]], fill=VIOLET[2], width=1)
-        d.rectangle((13, 13, 18, 18), fill=VIOLET[1])
-        d.rectangle((15, 14, 16, 17), fill=VIOLET[3])
-        for x, y in [(8, 8), (23, 8), (8, 23), (23, 23)]:
-            d.rectangle((x, y, x + 1, y + 1), fill=BRASS[2])
-    if kind == 'bottom':
-        d.rectangle((4, 4, 27, 27), outline=IRON[0], width=2)
-        d.line((6, 6, 25, 25), fill=IRON[1], width=2)
-        d.line((25, 6, 6, 25), fill=IRON[1], width=2)
-    return image
+def top_texture():
+    return grid_image([
+        'b5  b6  b5  d2  d5  d5  d4  d5  d5  d4  d5  d5  d2  b5  b5  b3',
+        'b6  b4  b3  d3  d6  d5  d5  d6  d6  d5  d5  d6  d3  b5  b4  b2',
+        'b5  b3  b2  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  b2  b3  b2',
+        'd2  d3  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d4  d2',
+        'd5  d6  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d4  d2',
+        'd5  d5  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d4  d2',
+        'd4  d5  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d4  d2',
+        'd5  d6  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d5  d2',
+        'd5  d6  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d5  d2',
+        'd4  d5  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d4  d2',
+        'd5  d5  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d4  d2',
+        'd5  d6  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d4  d2',
+        'd2  d3  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d3  d2',
+        'b5  b4  b2  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  b2  b4  b3',
+        'b5  b4  b3  d2  d4  d4  d4  d5  d5  d4  d4  d4  d2  b4  b4  b2',
+        'b3  b2  b1  d0  d1  d2  d2  d2  d2  d2  d2  d1  d0  b3  b2  b1',
+    ])
 
 
-def brass_tile(kind):
-    height = 32 if kind == 'post' else 8
-    image = Image.new('RGBA', (8, height), BRASS[3])
-    d = ImageDraw.Draw(image)
-    d.rectangle((0, 0, 7, height-1), outline=BRASS[1])
-    d.line((1, 0, 6, 0), fill=BRASS[6])
-    d.line((0, 1, 0, height-2), fill=BRASS[5])
-    d.rectangle((1, 1, 2, height-2), fill=BRASS[4])
-    d.rectangle((5, 1, 6, height-2), fill=BRASS[2])
-    d.line((1, height-1, 7, height-1), fill=BRASS[0])
-    d.point((2, 1), fill=BRASS[5])
-    if kind == 'post':
-        d.rectangle((3, 2, 4, 29), fill=BRASS[2])
-        d.line((3, 3, 3, 28), fill=BRASS[3])
-        d.rectangle((3, 19, 4, 25), fill=VIOLET[1])
-        d.line((3, 20, 3, 24), fill=VIOLET[2])
-    if kind in ('foot', 'clasp'):
-        d.rectangle((2, 2, 5, 5), fill=BRASS[2])
-        d.line((2, 2, 5, 2), fill=BRASS[6])
-        d.rectangle((3, 3, 4, 4), fill=IRON[1])
-        d.point((3, 3), fill=IRON[6])
-    return image.resize((32, 32), Image.Resampling.NEAREST)
+def side_texture(with_clasp=True):
+    rows = [
+        'b5  b6  b5  d5  d6  d5  d5  d6  d6  d5  d5  d6  d5  b5  b6  b5',
+        'b4  b4  b3  d2  d3  d3  d2  d3  d3  d2  d3  d3  d2  b3  b4  b4',
+        'b2  b3  b1  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  b1  b3  b2',
+        'b2  b3  d1  d3  d4  d4  d3  d3  d4  d4  d3  d4  d3  d1  b3  b2',
+        'b3  b5  d2  d4  d5  d4  d3  d4  d5  d4  d3  d4  d4  d2  b5  b3',
+        'b3  b4  d1  d2  d2  d2  d1  d2  d2  d2  d2  d2  d2  d1  b4  b3',
+        'b3  b4  d2  d3  d4  d4  d4  d3  d3  d4  d4  d4  d3  d2  b4  b3',
+        'b3  b4  d2  d4  d4  d3  d3  d4  d4  d3  d3  d4  d4  d2  b4  b3',
+        'b2  b3  d1  d2  d2  d2  d1  d1  d1  d1  d2  d2  d2  d1  b3  b2',
+        'b2  p2  d2  d3  d3  d2  b4  b5  b5  b4  d2  d3  d3  d2  p2  b2',
+        'b2  p1  d1  p3  d3  d1  b4  d2  d1  b3  d1  d3  p3  d1  p1  b2',
+        'b1  b3  d1  p2  d2  d1  b3  d1  d0  b2  d1  d2  p2  d1  b3  b1',
+        'b2  b3  d1  b4  b5  b3  b2  b3  b3  b2  b3  b5  b4  d1  b3  b2',
+        'b4  b5  b4  b1  b2  b1  b0  b1  b1  b0  b1  b2  b1  b4  b5  b4',
+        'b3  b2  b3  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  b3  b2  b3',
+        'b1  b1  b0  .   .   .   .   .   .   .   .   .   .   b0  b1  b1',
+    ]
+    if not with_clasp:
+        # Clean particle icon without transparency at bottom
+        rows[-1] = 'b1  b1  b0  d0  d1  d1  d1  d1  d1  d1  d1  d1  d0  b0  b1  b1'
+    return grid_image(rows)
 
 
-def rim_tile():
-    image = metal_tile('rim')
-    d = ImageDraw.Draw(image)
-    d.rectangle((0, 0, 31, 31), outline=IRON[0])
-    d.rectangle((1, 1, 30, 30), outline=IRON[5])
-    d.rectangle((3, 3, 28, 28), outline=IRON[1])
-    d.rectangle((4, 4, 27, 27), fill=IRON[0])
-    return image
+def inner_texture():
+    return grid_image([
+        'd2  d2  d4  d5  d4  d4  d5  d5  d5  d5  d4  d4  d5  d4  d2  d2',
+        'd1  d1  d2  d2  d2  d2  d2  d2  d2  d2  d2  d2  d2  d2  d1  d1',
+        'd0  d0  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d0  d0',
+        'd1  d1  d2  d3  d3  d2  d2  d3  d3  d2  d2  d3  d3  d2  d1  d1',
+        'd2  d2  d3  d4  d3  d3  d3  d4  d4  d3  d3  d3  d4  d3  d2  d2',
+        'd1  d1  d1  d2  d2  d1  d2  d2  d2  d2  d1  d2  d2  d1  d1  d1',
+        'd1  d1  d2  d3  d3  d3  d2  d2  d2  d2  d3  d3  d3  d2  d1  d1',
+        'd1  d1  d2  d3  d3  d2  d2  d3  d3  d2  d2  d3  d3  d2  d1  d1',
+        'd0  d0  d1  d1  d2  d1  d1  d1  d1  d1  d1  d2  d1  d1  d0  d0',
+        'd1  d1  d2  d2  d3  d2  d2  d2  d2  d2  d2  d3  d2  d2  d1  d1',
+        'd1  d1  d1  p1  d2  d2  d2  d2  d2  d2  d2  d2  p1  d1  d1  d1',
+        'd0  d0  d1  p0  d1  d1  d2  p1  p1  d2  d1  d1  p0  d1  d0  d0',
+        'd0  d0  d1  d1  d1  d1  d1  p0  p0  d1  d1  d1  d1  d1  d0  d0',
+        'd0  d0  d0  d0  d1  d0  d0  d0  d0  d0  d0  d1  d0  d0  d0  d0',
+        'd0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0',
+        'd0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0',
+    ])
+
+
+def sump_texture():
+    return grid_image([
+        'd0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0',
+        'd0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0',
+        'd0  d0  d0  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d0  d0  d0',
+        'd0  d0  d1  p0  p1  p1  p1  p1  p1  p1  p1  p1  p0  d1  d0  d0',
+        'd0  d0  d1  p1  b3  d2  d2  p2  p2  d2  d2  b3  p1  d1  d0  d0',
+        'd0  d0  d1  p1  d2  d2  p2  d1  d1  p2  d2  d2  p1  d1  d0  d0',
+        'd0  d0  d1  p1  d2  p2  d1  p1  p1  d1  p2  d2  p1  d1  d0  d0',
+        'd0  d0  d1  p1  p2  d1  p1  p3  p4  p1  d1  p2  p1  d1  d0  d0',
+        'd0  d0  d1  p1  p2  d1  p1  p4  p3  p1  d1  p2  p1  d1  d0  d0',
+        'd0  d0  d1  p1  d2  p2  d1  p1  p1  d1  p2  d2  p1  d1  d0  d0',
+        'd0  d0  d1  p1  d2  d2  p2  d1  d1  p2  d2  d2  p1  d1  d0  d0',
+        'd0  d0  d1  p1  b3  d2  d2  p2  p2  d2  d2  b3  p1  d1  d0  d0',
+        'd0  d0  d1  p0  p1  p1  p1  p1  p1  p1  p1  p1  p0  d1  d0  d0',
+        'd0  d0  d0  d1  d1  d1  d1  d1  d1  d1  d1  d1  d1  d0  d0  d0',
+        'd0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0',
+        'd0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0',
+    ])
+
+
+def bottom_texture():
+    return grid_image([
+        'b0  b2  b1  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  b1  b2  b0',
+        'b2  b3  b2  d0  d2  d2  d2  d2  d2  d2  d2  d2  d0  b2  b3  b2',
+        'b1  b2  b0  d1  d3  d2  d2  d2  d2  d2  d2  d3  d1  b0  b2  b1',
+        'd0  d0  d1  d3  d1  d2  d2  d2  d2  d2  d2  d1  d3  d1  d0  d0',
+        'd0  d2  d3  d1  d3  d1  d2  d2  d2  d2  d1  d3  d1  d3  d2  d0',
+        'd0  d2  d2  d2  d1  d3  d1  d2  d2  d1  d3  d1  d2  d2  d2  d0',
+        'd0  d2  d2  d2  d2  d1  d3  d4  d4  d3  d1  d2  d2  d2  d2  d0',
+        'd0  d2  d2  d2  d2  d2  d4  d2  d2  d4  d2  d2  d2  d2  d2  d0',
+        'd0  d2  d2  d2  d2  d2  d4  d2  d2  d4  d2  d2  d2  d2  d2  d0',
+        'd0  d2  d2  d2  d2  d1  d3  d4  d4  d3  d1  d2  d2  d2  d2  d0',
+        'd0  d2  d2  d2  d1  d3  d1  d2  d2  d1  d3  d1  d2  d2  d2  d0',
+        'd0  d2  d3  d1  d3  d1  d2  d2  d2  d2  d1  d3  d1  d3  d2  d0',
+        'd0  d0  d1  d3  d1  d2  d2  d2  d2  d2  d2  d1  d3  d1  d0  d0',
+        'b1  b2  b0  d1  d3  d2  d2  d2  d2  d2  d2  d3  d1  b0  b2  b1',
+        'b2  b3  b2  d0  d2  d2  d2  d2  d2  d2  d2  d2  d0  b2  b3  b2',
+        'b0  b2  b1  d0  d0  d0  d0  d0  d0  d0  d0  d0  d0  b1  b2  b0',
+    ])
+
+
+def uv_for_face(face, lo, hi):
+    x1, y1, z1 = lo
+    x2, y2, z2 = hi
+    if face == 'up':
+        return [x1, z1, x2, z2]
+    if face == 'down':
+        return [x1, 16 - z2, x2, 16 - z1]
+    if face == 'north':
+        return [16 - x2, 16 - y2, 16 - x1, 16 - y1]
+    if face == 'south':
+        return [x1, 16 - y2, x2, 16 - y1]
+    if face == 'west':
+        return [z1, 16 - y2, z2, 16 - y1]
+    if face == 'east':
+        return [16 - z2, 16 - y2, 16 - z1, 16 - y1]
+    raise ValueError(face)
+
+
+def build_model():
+    elements = []
+
+    def add_box(name, lo, hi, face_tex, uv_overrides=None, rot_overrides=None):
+        faces = {}
+        for f, tex in face_tex.items():
+            if tex is None:
+                continue
+            uv = uv_overrides[f] if (uv_overrides and f in uv_overrides) else uv_for_face(f, lo, hi)
+            entry = {'uv': uv, 'texture': '#' + tex}
+            if rot_overrides and f in rot_overrides:
+                entry['rotation'] = rot_overrides[f]
+            faces[f] = entry
+        elements.append({'name': name, 'from': lo, 'to': hi, 'faces': faces})
+
+    # 1. Floor (Y=1..2, X/Z=2..14)
+    add_box('floor', [2, 1, 2], [14, 2, 14], {
+        'north': 'side', 'south': 'side', 'west': 'side', 'east': 'side',
+        'up': 'sump', 'down': 'bottom'
+    })
+
+    # 2. Recessed Dark Slate-Violet Walls (Y=2..13 across 1..15 + Y=13..14 across 3..13 -> zero overlap with 3x3 caps)
+    add_box('wall_north',     [1, 2, 1],   [15, 13, 2],  {'north': 'side', 'south': 'inner', 'down': 'bottom'})
+    add_box('wall_north_top', [3, 13, 1],  [13, 14, 2],  {'north': 'side', 'south': 'inner'})
+    add_box('wall_south',     [1, 2, 14],  [15, 13, 15], {'north': 'inner', 'south': 'side', 'down': 'bottom'})
+    add_box('wall_south_top', [3, 13, 14], [13, 14, 15], {'north': 'inner', 'south': 'side'})
+    add_box('wall_west',      [1, 2, 2],   [2, 13, 14],  {'west': 'side', 'east': 'inner', 'down': 'bottom'})
+    add_box('wall_west_top',  [1, 13, 3],  [2, 14, 13],  {'west': 'side', 'east': 'inner'})
+    add_box('wall_east',      [14, 2, 2],  [15, 13, 14], {'west': 'inner', 'east': 'side', 'down': 'bottom'})
+    add_box('wall_east_top',  [14, 13, 3], [15, 14, 13], {'west': 'inner', 'east': 'side'})
+
+    # 3. Top Rim Bars (Y=14..16, spanning 3..13 between the 3x3 corner caps)
+    add_box('rim_north', [3, 14, 0],  [13, 16, 2],  {'north': 'side', 'south': 'inner', 'up': 'top', 'down': 'bottom'})
+    add_box('rim_south', [3, 14, 14], [13, 16, 16], {'north': 'inner', 'south': 'side', 'up': 'top', 'down': 'bottom'})
+    add_box('rim_west',  [0, 14, 3],  [2, 16, 13],  {'west': 'side', 'east': 'inner', 'up': 'top', 'down': 'bottom'})
+    add_box('rim_east',  [14, 14, 3], [16, 16, 13], {'west': 'inner', 'east': 'side', 'up': 'top', 'down': 'bottom'})
+
+    # 4. Four 3x3x3 Brass Corner Caps (Y=13..16)
+    for nm, x1, z1 in [('cap_nw', 0, 0), ('cap_ne', 13, 0), ('cap_sw', 0, 13), ('cap_se', 13, 13)]:
+        add_box(nm, [x1, 13, z1], [x1 + 3, 16, z1 + 3], {
+            'north': 'side', 'south': 'side', 'west': 'side', 'east': 'side',
+            'up': 'top', 'down': 'bottom'
+        })
+
+    # 5. Four Stepped Brass Corner Posts (Y=3..13, inset 0.5 from outer 0/16, strictly outside [2..14] fluid cavity)
+    post_uv_l = [0, 3, 2, 13]
+    post_uv_r = [14, 3, 16, 13]
+    for nm, lo, hi in [
+        ('post_nw', [0.5, 3, 0.5],   [2.0, 13, 2.0]),
+        ('post_ne', [14.0, 3, 0.5],  [15.5, 13, 2.0]),
+        ('post_sw', [0.5, 3, 14.0],  [2.0, 13, 15.5]),
+        ('post_se', [14.0, 3, 14.0], [15.5, 13, 15.5]),
+    ]:
+        add_box(nm, lo, hi, {
+            'north': 'side', 'south': 'side', 'west': 'side', 'east': 'side'
+        }, uv_overrides={
+            'north': post_uv_r if lo[0] < 8 else post_uv_l,
+            'south': post_uv_l if lo[0] < 8 else post_uv_r,
+            'west': post_uv_l if lo[2] < 8 else post_uv_r,
+            'east': post_uv_r if lo[2] < 8 else post_uv_l,
+        })
+
+    # 6. Four 3x3x3 Brass Corner Feet (Y=0..2 base + Y=2..3 outer L-collar outside 1..15 walls -> zero coplanar faces)
+    for nm, x1, z1, is_west, is_north in [
+        ('foot_nw', 0, 0, True, True),
+        ('foot_ne', 13, 0, False, True),
+        ('foot_sw', 0, 13, True, False),
+        ('foot_se', 13, 13, False, False),
+    ]:
+        add_box(nm + '_base', [x1, 0, z1], [x1 + 3, 2, z1 + 3], {
+            'north': 'side', 'south': 'side', 'west': 'side', 'east': 'side',
+            'down': 'bottom'
+        })
+        z_bar_z = 0 if is_north else 15
+        add_box(nm + '_top_z', [x1, 2, z_bar_z], [x1 + 3, 3, z_bar_z + 1], {
+            'north': 'side', 'south': 'side', 'west': 'side', 'east': 'side', 'up': 'top'
+        })
+        x_bar_x = 0 if is_west else 15
+        x_bar_z = 1 if is_north else 13
+        add_box(nm + '_top_x', [x_bar_x, 2, x_bar_z], [x_bar_x + 1, 3, x_bar_z + 2], {
+            'north': 'side', 'south': 'side', 'west': 'side', 'east': 'side', 'up': 'top'
+        })
+
+    # 7. Unified Four-Way 4x4x1 Protruding Square Brass Side Clasps (centered at 6..10, Y=3..7, 1px relief flush at 0/16)
+    clasp_edge_l = [6, 9, 7, 13]
+    clasp_edge_r = [9, 9, 10, 13]
+    clasp_top_uv = [6, 9, 10, 10]
+    clasp_bot_uv = [0, 15, 3, 16]
+
+    add_box('clasp_north', [6, 3, 0], [10, 7, 1], {
+        'north': 'side', 'west': 'side', 'east': 'side', 'up': 'side', 'down': 'side'
+    }, uv_overrides={'west': clasp_edge_l, 'east': clasp_edge_r, 'up': clasp_top_uv, 'down': clasp_bot_uv})
+
+    add_box('clasp_south', [6, 3, 15], [10, 7, 16], {
+        'south': 'side', 'west': 'side', 'east': 'side', 'up': 'side', 'down': 'side'
+    }, uv_overrides={'west': clasp_edge_l, 'east': clasp_edge_r, 'up': clasp_top_uv, 'down': clasp_bot_uv})
+
+    add_box('clasp_west', [0, 3, 6], [1, 7, 10], {
+        'west': 'side', 'north': 'side', 'south': 'side', 'up': 'side', 'down': 'side'
+    }, uv_overrides={'north': clasp_edge_r, 'south': clasp_edge_l, 'up': clasp_top_uv, 'down': clasp_bot_uv},
+       rot_overrides={'up': 90})
+
+    add_box('clasp_east', [15, 3, 6], [16, 7, 10], {
+        'east': 'side', 'north': 'side', 'south': 'side', 'up': 'side', 'down': 'side'
+    }, uv_overrides={'north': clasp_edge_l, 'south': clasp_edge_r, 'up': clasp_top_uv, 'down': clasp_bot_uv},
+       rot_overrides={'up': 90})
+
+    return {
+        'credit': 'Arcane Kinetics: independently hand-drawn 16x16 pixels and authored cuboids',
+        'parent': 'minecraft:block/block',
+        'ambientocclusion': True,
+        'render_type': 'minecraft:cutout',
+        'textures': {
+            'side': 'create_spellbook:block/focusing_basin',
+            'top': 'create_spellbook:block/focusing_basin_top',
+            'inner': 'create_spellbook:block/focusing_basin_inner',
+            'sump': 'create_spellbook:block/focusing_basin_sump',
+            'bottom': 'create_spellbook:block/focusing_basin_bottom',
+            'particle': 'create_spellbook:block/focusing_basin_particle',
+        },
+        'elements': elements,
+    }
 
 
 def main():
-    texture = ASSETS / 'textures/block/focusing_basin.png'
-    # The shipped atlas is the final hand-cleaned version. Re-running the old
-    # tile generator would reintroduce the noisy highlights, so keep it unless
-    # regeneration is explicitly requested.
-    if texture.exists() and '--force' not in sys.argv:
-        print('Keeping authored clean basin texture:', texture)
-        return
-    ART.mkdir(parents=True, exist_ok=True)
-    atlas = Image.new('RGBA', (128, 128), (0, 0, 0, 0))
-    for name, (tx, ty) in TILES.items():
-        tile = brass_tile(name) if name in ('brass', 'post', 'foot', 'clasp', 'trim') else rim_tile() if name == 'rim' else metal_tile(name)
-        atlas.paste(tile, (tx * 32, ty * 32))
-    atlas.save(texture)
-    metal_tile('side').save(ASSETS / 'textures/block/focusing_basin_particle.png')
-    atlas.resize((768, 768), Image.Resampling.NEAREST).save(ART / 'atlas-nearest.png')
+    tex_dir = ASSETS / 'textures/block'
+    tex_dir.mkdir(parents=True, exist_ok=True)
 
-    def uv(tile, box=(0, 0, 16, 16)):
-        tx, ty = TILES[tile]
-        return [tx * 4 + box[0] / 4, ty * 4 + box[1] / 4,
-                tx * 4 + box[2] / 4, ty * 4 + box[3] / 4]
+    side_texture(with_clasp=True).save(tex_dir / 'focusing_basin.png')
+    top_texture().save(tex_dir / 'focusing_basin_top.png')
+    inner_texture().save(tex_dir / 'focusing_basin_inner.png')
+    sump_texture().save(tex_dir / 'focusing_basin_sump.png')
+    bottom_texture().save(tex_dir / 'focusing_basin_bottom.png')
+    side_texture(with_clasp=False).save(tex_dir / 'focusing_basin_particle.png')
 
-    elements = []
+    model = build_model()
+    write_json(ASSETS / 'models/block/focusing_basin.json', model)
 
-    def cube(name, low, high, material='brass', overrides=None):
-        faces = {face: {'uv': uv(material), 'texture': '#basin'} for face in ['north', 'south', 'east', 'west', 'up', 'down']}
-        if overrides:
-            for face, (tile, box) in overrides.items():
-                faces[face] = {'uv': uv(tile, box), 'texture': '#basin'}
-        elements.append({'name': name, 'from': low, 'to': high, 'faces': faces})
-
-    # Authored four-wall shell, open center and low floor. No inverted upstream mesh.
-    cube('floor', [2, 1, 2], [14, 2, 14], 'bottom', {'up': ('floor', (0, 0, 16, 16))})
-    for name, low, high, outer, inner, tile in [
-        ('front wall', [1, 2, 1], [15, 14, 2], 'north', 'south', 'front'),
-        ('rear wall', [1, 2, 14], [15, 14, 15], 'south', 'north', 'back'),
-        ('left wall', [1, 2, 2], [2, 14, 14], 'west', 'east', 'side'),
-        ('right wall', [14, 2, 2], [15, 14, 14], 'east', 'west', 'side')]:
-        cube(name, low, high, 'inner', {outer: (tile, (1, 2, 15, 14)), inner: ('inner', (1, 2, 15, 14))})
-    for name, low, high, top_uv in [
-        ('front rim', [3, 14, 0], [13, 16, 2], (3, 0, 13, 2)),
-        ('rear rim', [3, 14, 14], [13, 16, 16], (3, 14, 13, 16)),
-        ('left rim', [0, 14, 3], [2, 16, 13], (0, 3, 2, 13)),
-        ('right rim', [14, 14, 3], [16, 16, 13], (14, 3, 16, 13))]:
-        cube(name, low, high, 'inner', {'up': ('rim', top_uv),
-             'north': ('front', (0, 0, 16, 2)), 'south': ('front', (0, 0, 16, 2)),
-             'west': ('side', (0, 0, 16, 2)), 'east': ('side', (0, 0, 16, 2))})
-    for x, z in [(0, 0), (13, 0), (0, 13), (13, 13)]:
-        cube('brass corner cap', [x, 12.5, z], [x + 3, 16, z + 3], 'brass')
-        cube('brass foot', [x, 0, z], [x + 3, 3.5, z + 3], 'foot')
-        cube('corner spine', [x + .6, 3.5, z + .6], [x + 2.4, 12.5, z + 2.4], 'post')
-    # Raised brass front latch and smaller lateral clips.
-    cube('front latch', [6.5, 4, .25], [9.5, 8, 1.25], 'clasp')
-    cube('rear latch', [7, 4, 14.75], [9, 7, 15.5], 'brass')
-    cube('left clip', [.5, 4, 7], [1.25, 7, 9], 'clasp')
-    cube('right clip', [14.75, 4, 7], [15.5, 7, 9], 'clasp')
-    model = {'credit': 'Arcane Kinetics: independently hand-drawn pixels and authored cuboids',
-             'parent': 'minecraft:block/block', 'ambientocclusion': True,
-             'textures': {'basin': 'create_spellbook:block/focusing_basin', 'particle': 'create_spellbook:block/focusing_basin_particle'},
-             'elements': elements}
-    write(ASSETS / 'models/block/focusing_basin.json', model)
-    states = {'variants': {f'facing={facing},powered={str(powered).lower()}': {'model': 'create_spellbook:block/focusing_basin', 'y': rotation}
-                          for facing, rotation in [('north', 0), ('east', 90), ('south', 180), ('west', 270)]
-                          for powered in [False, True]}}
-    write(ASSETS / 'blockstates/focusing_basin.json', states)
-    atlas_path = ROOT / 'src/main/resources/assets/minecraft/atlases/blocks.json'
-    atlas_sources = json.loads(atlas_path.read_text(encoding='utf-8'))
-    kept = []
-    for source in atlas_sources['sources']:
-        if 'textures' in source:
-            source['textures'] = [name for name in source['textures'] if name != 'create:block/basin']
-            if not source['textures']:
-                continue
-        kept.append(source)
-    atlas_sources['sources'] = kept
-    write(atlas_path, atlas_sources)
-    manifest = {'atlas': [128, 128], 'tile_pixels': 32, 'elements': len(elements),
-                'texture_sha256': hashlib.sha256(texture.read_bytes()).hexdigest(),
-                'dependency_images_or_models_read': False, 'reference_is_visual_only': True,
-                'method': 'Explicit pixel rectangles/lines and independently authored cuboids',
-                'tiles': TILES}
-    write(ART / 'manifest.json', manifest)
-    print(json.dumps(manifest, indent=2))
+    states = {
+        'variants': {
+            f'facing={facing},powered={str(powered).lower()}': {
+                'model': 'create_spellbook:block/focusing_basin',
+                'y': rotation,
+            }
+            for facing, rotation in [('north', 0), ('east', 90), ('south', 180), ('west', 270)]
+            for powered in [False, True]
+        }
+    }
+    write_json(ASSETS / 'blockstates/focusing_basin.json', states)
+    print(f'Generated 16x16 Focusing Basin ({len(model["elements"])} cuboids, 6 16x16 PNGs).')
 
 
 if __name__ == '__main__':

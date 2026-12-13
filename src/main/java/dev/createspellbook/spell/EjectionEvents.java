@@ -1,6 +1,8 @@
 package dev.createspellbook.spell;
 
 import dev.createspellbook.Content;
+import dev.createspellbook.network.SpellCue;
+import net.minecraft.world.phys.Vec3;
 import dev.createspellbook.CreateSpellbook;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.entity.LivingEntity;
@@ -34,6 +36,7 @@ public final class EjectionEvents {
         if(!event.getSource().is(DamageTypeTags.IS_FALL)) return;
         LivingEntity target=event.getEntity();
         if(event.getNewDamage()<=0 || target.getEffect(Content.EJECTION_OVERLOAD_EFFECT)==null) return;
+        SpellCue.send(target,SpellCue.Kind.LAND,target.position(),new Vec3(0,1,0),target.getBbWidth());
         target.removeEffect(Content.EJECTION_OVERLOAD_EFFECT);
         target.getPersistentData().remove(MULTIPLIER_KEY);
     }

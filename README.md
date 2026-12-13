@@ -10,7 +10,7 @@
 
 Minecraft **1.21.1 / NeoForge** 的 Create × Iron's Spells 'n Spellbooks 联动 Mod。用机械法术驱动加工，以卷轴自动施法，并建造提供 Create 应力的黑洞反应器。
 
-**0.5.0 Beta**：[GitHub Releases](https://github.com/chenlly118/Arcane-Kinetics/releases) · [Modrinth](https://modrinth.com/project/create-spellbook) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/arcane-kinetics) · [本版更新说明](release/notes/0.5.0.md)。
+**0.5.1 Beta**：[GitHub Releases](https://github.com/chenlly118/Arcane-Kinetics/releases) · [Modrinth](https://modrinth.com/project/create-spellbook) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/arcane-kinetics) · [本版更新说明](release/notes/0.5.1.md)。
 
 ## 已实现功能
 
@@ -54,7 +54,7 @@ Create 随包提供 Ponder、Flywheel 和 Registrate。依赖 JAR 不包含在�
 
 ```sh
 ./gradlew --no-daemon build
-python scripts/release_check.py --jar build/libs/create-spellbook-1.21.1-neoforge-0.5.0.jar
+python scripts/release_check.py --jar build/libs/create-spellbook-1.21.1-neoforge-0.5.1.jar
 ```
 
 Windows 使用 `gradlew.bat`。Gradle 从公开来源下载固定版本依赖；不需要作者的游戏目录或 `.cache/`。正式 JAR 位于 `build/libs/`，`-sources.jar` 为源码附件。首次构建需要网络；实际验证结果见审核报告，不能把配置完成等同于 CI 已通过。

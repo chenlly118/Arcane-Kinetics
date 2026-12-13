@@ -1,326 +1,367 @@
-"""Hand-authored core pixel art and recessed frames; no generated-image input.
-
-Each 64px face is drawn from the palette, rectangles and pixel paths below.
-Writes the two existing core models, eight faces and one crystal edge sprite.
-Motion is authored as vanilla texture frames; the mechanical frame stays fixed.
+"""Pixel masters for the two black hole cores. Each character is one texel.
+No imported material, resampling or procedural noise. Only the inserts move.
 """
 from pathlib import Path
-import itertools
 import json
-import math
-from PIL import Image, ImageDraw
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'src/main/resources/assets/create_spellbook'
-ART = ROOT / 'art/reactor-cores-024'
+ART = ROOT / 'build/reports/core-workshop'
+TARGET = ASSETS / 'textures/block/reactor_core'
 CORES = ('black_hole_reaction_core', 'black_hole_energy_core')
 FACES = ('front', 'side', 'top', 'bottom')
-# The neutral train-casing metal and existing arcane casing's exact trim ramp.
-STEEL = ('#17191c', '#1e2126', '#303639', '#353b3e', '#444b4c', '#52595a')
-TRIM = ('#2a3157', '#384575', '#4c5496', '#6456b6', '#ac84ef', '#d8b4ff')
-VIOLET = ('#111424', '#192039', '#2a3157', '#384575', '#6456b6', '#8368d8', '#ac84ef', '#d8b4ff')
-VORTEX_FRAMES = 24
-SHIMMER_FRAMES = 16
-CRYSTAL_EDGE = 'create_spellbook:block/reactor_core/energy_crystal_edge'
+
+# Train casing steel, cold bevels, insulation, purple vitreous enamel, crystal.
+INK = dict(zip('0123456789abcdeuvwxyzt!*', (
+    '08080f', '11131b', '17191c', '1e2126', '272b30', '303639', '353b3e', '444b4c',
+    '52595a', '686c68', '828784', '9aa49d', '15172a', '202640', '2a3157',
+    '384575', '4c5496', '6456b6', '8368d8', 'ac84ef', 'd8b4ff', '9774df', 'efe0ff', 'bca2ff',
+)))
+
+# Violet flashings at the edges. The steel bearings and the two collector
+# saddles occupy the middle, leaving the surrounding iron plates unornamented.
+# The zeros in the recesses are replaced by the corresponding insert master.
+PLATES = {
+    'reaction_front': """
+778uvvvvvvvvu877
+797xyyzzzyyyx795
+6533458888543353
+6540000000000453
+6550000000000553
+6580000000000853
+6580000000000853
+7380000000000836
+6380000000000835
+6570000000000753
+6570000000000753
+6550000000000553
+6540000000000453
+6544456666544453
+687wxxxyyxxxw785
+444euuuuuuuue443
+""",
+    'reaction_side': """
+778uvvvvvvvvu877
+797xyyzzzyyyx795
+6533578778753353
+6540000000000453
+6550000000000553
+6560000000000653
+6570000000000753
+8uw0000000000wu7
+7uv0000000000vu6
+6570000000000753
+6560000000000653
+6550000000000553
+6540000000000453
+6544567667654453
+687wxxxyyxxxw785
+444euuuuuuuue443
+""",
+    'reaction_top': """
+778uvvvvvvvvu877
+797xyyzzzyyyx795
+6753333443333574
+vx355577775553wu
+vx355833338553wu
+vx3583vxxv3853wu
+vy373vzyyxv373xv
+vy473xx44wx374xv
+vx473ww33vw374wu
+vx373vxxwwv373wu
+vx3583vvvv3853wu
+vx355533335553wu
+uw355576675553vu
+6754444444444574
+687wxxxyyxxxw785
+444euuuuuuuue443
+""",
+    'reaction_bottom': """
+778uvvvvvvvvu877
+797xyyzzzyyyx795
+6753589ww9853574
+vx400000000004wu
+vx500000000005wu
+vx800000000008wu
+vy900000000009xv
+vyw0000000000wxv
+vxw0000000000wwu
+vx800000000008wu
+vx700000000007wu
+vx500000000005wu
+uw400000000004vu
+6754578vv8754574
+687wxxxyyxxxw785
+444euuuuuuuue443
+""",
+    'energy_front': """
+778uvvvvvvvvu877
+797xyyzzzyyyx795
+6533335555333353
+6556633333366553
+65568uvvvvu86553
+6543800000083453
+7389800000089836
+7597800000087956
+7476800000086745
+6356700000076535
+6543600000063453
+65566euuuue66553
+6556533333356653
+6544446666444453
+687wxxxyyxxxw785
+444euuuuuuuue443
+""",
+    'energy_side': """
+778uvvvvvvvvu877
+797xyyzzzyyyx795
+6533455775543353
+6555538998355553
+6553888888883553
+6563u000000u3653
+6563v000000v3653
+7ux3v000000v3xu6
+7uw3u000000u3wu6
+6563u000000u3653
+6563e000000e3653
+6563777777773653
+6555536776355553
+6544455665544453
+687wxxxyyxxxw785
+444euuuuuuuue443
+""",
+    'energy_top': """
+778uvvvvvvvvu877
+797xyyzzzyyyx795
+6753333773333574
+vx355587785553wu
+vx3558wxxw8553wu
+vx358000000853wu
+vy38w000000w83xv
+vy77x000000x77xv
+vx77w000000w77wu
+vx38w000000w83wu
+vx357000000753wu
+vx3557vwwv7553wu
+uw355576675553vu
+6754444664444574
+687wxxxyyxxxw785
+444euuuuuuuue443
+""",
+    'energy_bottom': """
+778uvvvvvvvvu877
+797xyyzzzyyyx795
+6753333333333574
+vx355544445553wu
+vx355899998553wu
+vx358777777753wu
+vy349711117743xv
+vy349711117743xv
+vx349711117743wu
+vx349711117743wu
+vx357766666753wu
+vx355766667553wu
+uw355544445553vu
+6754444444444574
+687wxxxyyxxxw785
+444euuuuuuuue443
+""",
+}
+
+IRIS = """
+5537887355
+537vxxwv35
+37wxccuw73
+7vx0000cu7
+8wc00000uv
+vu00000cw8
+7uc0000xv7
+37wuccxw73
+53vwxxv735
+5537887355
+"""
+ARC = ((3,1),(4,1),(5,1),(6,1),(7,2),(7,3),(8,3),(8,4),
+       (6,8),(5,8),(4,8),(3,8),(2,7),(2,6),(1,6),(1,5))
+CRYSTAL = """
+uxyyyv
+xyzzwv
+xyz*wv
+xx*wwv
+wxwwwu
+vvvvue
+"""
+FACETS = ((1,0),(2,0),(3,0),(4,0),(4,1),(3,2),(2,3),(1,4))
+# Enamel return and exposed interior walls. Use a one-texel strip, never stretch
+# a complete square texture around the lip of a single model unit.
+LINING = """
+2333333333333332
+3456655666665543
+3445556665555543
+2334433333344332
+2222222222222222
+2cccccccccccccc2
+2677777777777762
+2euuuuuuuuuuuue2
+2uuuuuuuuuuuuuu2
+2xxxxxxxxxxxxxx2
+2wwwwwwwwwwwwww2
+2vvvvvvvvvvvvvv2
+2uvvvvvvvvvvvvu2
+2deeeeeeeeeeeed2
+2cccccccccccccc2
+2222222222222222
+"""
+
+AXES = {
+    'north': (-1, -2, 3), 'south': (1, -2, -3), 'west': (3, -2, 1),
+    'east': (-3, -2, -1), 'up': (1, 3, -2), 'down': (1, -3, 2),
+}
+FACE_KEY = dict(north='front', south='front', west='side', east='side', up='top', down='bottom')
 
 
-def pixel_path(draw, points, color, width=1):
-    draw.line(points, fill=color, width=width, joint='curve')
+def pixels(master):
+    lines = master.split()
+    assert all(len(row) == len(lines) for row in lines)
+    raw = bytes.fromhex(''.join(INK[ch] for row in lines for ch in row))
+    return Image.frombytes('RGB', (len(lines), len(lines)), raw).convert('RGBA')
 
 
-def bracket():
-    """One deliberately drawn L-shaped arcane corner, rotated for the others."""
-    image = Image.new('RGBA', (13, 13))
-    d = ImageDraw.Draw(image)
-    d.polygon([(0, 0), (12, 0), (12, 5), (5, 5), (5, 12), (0, 12)], fill=TRIM[1])
-    d.polygon([(1, 1), (11, 1), (11, 4), (4, 4), (4, 11), (1, 11)], fill=TRIM[3])
-    d.line([(1, 11), (1, 1), (11, 1)], fill=TRIM[5])
-    d.line([(2, 10), (2, 2), (10, 2)], fill=TRIM[4])
-    d.line([(5, 12), (5, 5), (12, 5)], fill=TRIM[0])
-    d.line([(3, 10), (3, 3), (10, 3)], fill=TRIM[2])
-    d.rectangle((6, 6, 8, 8), fill=VIOLET[4])
-    d.point((6, 6), fill=VIOLET[7])
-    return image
-
-
-def frame(image):
-    d = ImageDraw.Draw(image)
-    # Four continuous steel rails; authored broad facets, without random noise.
-    for box in [(0, 0, 63, 7), (0, 56, 63, 63), (0, 8, 7, 55), (56, 8, 63, 55)]:
-        d.rectangle(box, fill=STEEL[2])
-    d.line([(0, 63), (0, 0), (63, 0)], fill=STEEL[4])
-    d.line([(1, 62), (1, 1), (62, 1)], fill=STEEL[3])
-    d.line([(1, 63), (63, 63), (63, 1)], fill=STEEL[0])
-    for y in (2, 57):
-        for x, width, shade in [(13, 8, 3), (22, 7, 2), (34, 9, 3), (44, 7, 2)]:
-            d.rectangle((x, y, x + width, y + 3), fill=STEEL[shade])
-            d.line((x, y, x + width, y), fill=STEEL[min(5, shade + 1)])
-            d.line((x + width, y + 1, x + width, y + 4), fill=STEEL[1])
-    for x in (2, 57):
-        for y, height, shade in [(13, 9, 3), (23, 6, 2), (34, 8, 3), (43, 8, 2)]:
-            d.rectangle((x, y, x + 3, y + height), fill=STEEL[shade])
-            d.line((x, y, x, y + height), fill=STEEL[min(5, shade + 1)])
-            d.line((x + 4, y, x + 4, y + height), fill=STEEL[1])
-    d.rectangle((7, 7, 56, 56), outline=STEEL[0], width=2)
-    d.line([(9, 54), (9, 9), (54, 9)], fill=STEEL[3])
-    d.line([(10, 55), (55, 55), (55, 10)], fill=STEEL[1])
-    # Small violet inlays, four matching connectors, not an all-purple frame.
-    for x, y, vertical in [(30, 1, True), (30, 57, True), (1, 30, False), (57, 30, False)]:
-        box = (x, y, x + (3 if vertical else 5), y + (5 if vertical else 3))
-        d.rectangle(box, fill=VIOLET[3])
-        d.line((x, y + 1, box[2], y + 1), fill=VIOLET[6])
-        d.rectangle((x + 1, y + 2, box[2] - 1, box[3] - 1), fill=VIOLET[4])
-    corner = bracket()
-    for angle, pos in [(0, (0, 0)), (90, (0, 51)), (180, (51, 51)), (270, (51, 0))]:
-        tile = corner.rotate(angle)
-        image.alpha_composite(tile, pos)
-
-
-def cavity():
-    image = Image.new('RGBA', (64, 64), '#101319')
-    d = ImageDraw.Draw(image)
-    # Intentional broad recess facets, restrained compared with the focal art.
-    for box, color in [((9, 9, 18, 21), '#191d24'), ((45, 12, 53, 26), '#171b22'),
-                       ((12, 44, 24, 53), '#171b23'), ((44, 42, 54, 54), '#202431'),
-                       ((16, 10, 21, 14), '#242938'), ((48, 30, 54, 36), '#252838')]:
-        d.rectangle(box, fill=color)
-    for points in [[(13, 15), (19, 21)], [(49, 15), (43, 21)],
-                   [(14, 49), (21, 42)], [(49, 49), (42, 42)]]:
-        pixel_path(d, points, STEEL[1], 4)
-        pixel_path(d, points, STEEL[3], 1)
-    return image
-
-
-def vortex(image, alternate=False, phase=0):
-    d = ImageDraw.Draw(image)
-    outer = [(11, 28), (14, 20), (20, 14), (28, 11), (37, 12), (45, 16), (51, 24),
-             (53, 33), (50, 43), (43, 50), (34, 53), (25, 51), (17, 46), (12, 38)]
-    d.polygon(outer, fill=VIOLET[1])
-    pixel_path(d, outer + [outer[0]], VIOLET[2], 3)
-    # Four hand-placed, stepped spiral ribbons and their short light edges.
-    ribbons = [
-        [(13, 34), (14, 26), (18, 20), (24, 16), (31, 15), (38, 18), (41, 22)],
-        [(28, 13), (36, 14), (43, 18), (48, 24), (49, 31), (47, 37), (43, 40)],
-        [(50, 29), (49, 37), (45, 44), (39, 48), (32, 49), (26, 46), (23, 42)],
-        [(36, 50), (28, 49), (21, 45), (16, 39), (15, 32), (18, 26), (22, 23)],
-    ]
-    if alternate:
-        ribbons = [[(63 - y, x) for x, y in path] for path in ribbons]
-    angle = math.tau * phase / VORTEX_FRAMES
-    cosine, sine = math.cos(angle), math.sin(angle)
-    def turn(point):
-        x, y = point[0] - 31.5, point[1] - 31.5
-        return round(31.5 + x * cosine - y * sine), round(31.5 + x * sine + y * cosine)
-    ribbons = [[turn(point) for point in path] for path in ribbons]
-    for path in ribbons:
-        pixel_path(d, path, VIOLET[3], 6)
-        pixel_path(d, path, VIOLET[4], 4)
-        pixel_path(d, path[1:5], VIOLET[5], 2)
-        pixel_path(d, path[2:4], VIOLET[6], 1)
-    # An asymmetric deep central void, not a flat uniformly colored disc.
-    aperture = [(23, 23), (29, 20), (36, 21), (42, 26), (44, 33), (41, 40),
-                (35, 44), (27, 43), (21, 38), (19, 31)]
-    d.polygon(aperture, fill='#0b0613')
-    pixel_path(d, aperture + [aperture[0]], VIOLET[2], 2)
-    d.ellipse((23, 23, 40, 41), fill='#030206')
-    d.rectangle((30, 29, 31, 30), fill=VIOLET[7])
-    for point, color in [((15, 41), VIOLET[6]), ((44, 16), VIOLET[5]),
-                         ((48, 39), VIOLET[7]), ((20, 11), VIOLET[3])]:
-        x, y = turn(point)
-        d.rectangle((x, y, x + 1, y + 1), fill=color)
-
-
-def conduits(d):
-    for points in [[(31, 10), (31, 20)], [(43, 31), (53, 31)],
-                   [(31, 43), (31, 53)], [(10, 31), (20, 31)]]:
-        pixel_path(d, points, VIOLET[2], 5)
-        pixel_path(d, points, VIOLET[4], 2)
-        d.point(points[0], fill=VIOLET[6])
-
-
-def crystal(image, alternate=False):
-    d = ImageDraw.Draw(image)
-    d.ellipse((14, 14, 49, 49), fill=VIOLET[1])
-    d.ellipse((17, 17, 46, 46), fill=VIOLET[2])
-    conduits(d)
-    # Deliberately square crystal, its bevels read as a solid amethyst insert.
-    d.rectangle((20, 20, 43, 43), fill=VIOLET[2])
-    d.rectangle((21, 21, 42, 42), fill=VIOLET[5])
-    d.polygon([(21, 21), (42, 21), (38, 25), (25, 25)], fill=VIOLET[7])
-    d.polygon([(21, 22), (25, 26), (25, 38), (21, 42)], fill=VIOLET[6])
-    d.polygon([(42, 22), (38, 26), (38, 38), (42, 42)], fill=VIOLET[3])
-    d.polygon([(22, 42), (26, 38), (38, 38), (42, 42)], fill=VIOLET[4])
-    d.rectangle((26, 26, 37, 37), fill=VIOLET[5])
-    d.polygon([(27, 27), (35, 27), (32, 30), (27, 33)], fill=VIOLET[6])
-    d.rectangle((32, 33, 37, 37), fill='#7566c4')
-    d.line([(22, 40), (22, 22), (40, 22)], fill=VIOLET[7])
-    if alternate:
-        d.polygon([(29, 29), (35, 29), (35, 32), (32, 35), (29, 35)], fill=VIOLET[6])
+def insert(key, phase):
+    if key == 'aperture':
+        image = pixels(IRIS)
+        for offset in (0, len(ARC)//2):
+            for lag, ch in enumerate('zyx'):
+                image.putpixel(ARC[(phase + offset - lag) % len(ARC)], (*bytes.fromhex(INK[ch]), 255))
     else:
-        d.polygon([(28, 35), (32, 32), (36, 35), (36, 36), (28, 36)], fill=VIOLET[6])
-
-
-def diamond(image, dark=False, phase=None):
-    d = ImageDraw.Draw(image)
-    for start, end in [((14, 14), (25, 25)), ((49, 14), (38, 25)),
-                       ((49, 49), (38, 38)), ((14, 49), (25, 38))]:
-        pixel_path(d, [start, end], STEEL[0], 7)
-        pixel_path(d, [start, end], STEEL[3], 4)
-        pixel_path(d, [(start[0], start[1] - 1), (end[0], end[1] - 1)], STEEL[4], 1)
-        d.rectangle((start[0] - 2, start[1] - 2, start[0] + 1, start[1] + 1), fill=TRIM[2])
-        d.point((start[0] - 2, start[1] - 2), fill=TRIM[4])
-    conduits(d)
-    for radius, color in [(14, VIOLET[1]), (12, VIOLET[3]), (9, VIOLET[4]),
-                           (6, VIOLET[5]), (3, VIOLET[7] if not dark else VIOLET[4])]:
-        d.polygon([(31, 31 - radius), (31 + radius, 31), (31, 31 + radius),
-                   (31 - radius, 31)], fill=color)
-    d.line([(23, 31), (31, 23), (38, 30)], fill=VIOLET[6])
-    if dark:
-        d.polygon([(31, 26), (36, 31), (31, 36), (26, 31)], fill=VIOLET[1])
-        d.rectangle((31, 30, 32, 31), fill=VIOLET[5])
-    if phase is not None:
-        # Gentle pulse plus an explicitly positioned traveling rim sparkle.
-        gleams = [(31, 19), (34, 22), (37, 25), (40, 28), (43, 31), (40, 34),
-                  (37, 37), (34, 40), (31, 43), (28, 40), (25, 37), (22, 34),
-                  (19, 31), (22, 28), (25, 25), (28, 22)]
-        phase %= SHIMMER_FRAMES
-        pulse = (0, 0, 0, 1, 1, 1, 2, 2, 1, 1, 1, 0, 0, 0, 0, 0)[phase]
-        if pulse:
-            d.polygon([(31, 26), (36, 31), (31, 36), (26, 31)], fill=VIOLET[5 + pulse])
-        # Pixel glint crosses the cut facets, contained within the diamond.
-        sweep = phase * 2 - 15
-        for y in range(23, 40):
-            for x in range(23, 40):
-                if abs(x - 31) + abs(y - 31) <= 8 and abs(x + y - 62 - sweep) <= 1:
-                    d.point((x, y), fill=VIOLET[7])
-        x, y = gleams[phase]
-        d.line((x - 1, y, x + 1, y), fill=VIOLET[6])
-        d.line((x, y - 1, x, y + 1), fill=VIOLET[6])
-        d.point((x, y), fill=VIOLET[7])
-
-
-def crystal_edge():
-    """Opaque sidewall facets for the four physically raised crystal inserts."""
-    image = Image.new('RGBA', (16, 16), VIOLET[4])
-    d = ImageDraw.Draw(image)
-    d.polygon([(0, 0), (15, 0), (12, 3), (3, 3)], fill=VIOLET[6])
-    d.polygon([(0, 1), (3, 4), (3, 12), (0, 15)], fill=VIOLET[5])
-    d.polygon([(15, 1), (12, 4), (12, 12), (15, 15)], fill=VIOLET[3])
-    d.polygon([(1, 15), (4, 12), (12, 12), (15, 15)], fill=VIOLET[2])
-    d.rectangle((4, 4, 11, 11), fill=VIOLET[4])
-    d.line((1, 1, 14, 1), fill=VIOLET[7])
-    d.line((4, 11, 11, 4), fill=VIOLET[5])
+        image = pixels(CRYSTAL)
+        for lag, ch in enumerate('!z'):
+            image.putpixel(FACETS[(phase - lag) % len(FACETS)], (*bytes.fromhex(INK[ch]), 255))
     return image
 
 
-def uv_for(direction, a, b):
-    x, y, z = a; X, Y, Z = b
-    return {'north': [16-X, 16-Y, 16-x, 16-y], 'south': [x, 16-Y, X, 16-y],
-            'west': [z, 16-Y, Z, 16-y], 'east': [16-Z, 16-Y, 16-z, 16-y],
-            'up': [x, z, X, Z], 'down': [x, 16-Z, X, 16-z]}[direction]
+def lens(machine, face):
+    if machine == 'reaction' and face != 'top':
+        return 'aperture', 3, 2
+    if machine == 'energy' and face != 'bottom':
+        return 'collector', 5, 0
+    return None, 0, 1
+
+
+def xyz(normal, u, v, depth):
+    point = [0, 0, 0]
+    for axis, n in zip(AXES[normal], (u, v, depth)):
+        point[abs(axis) - 1] = n if axis > 0 else 16 - n
+    return point
 
 
 def model(name):
-    textures = {face: f'create_spellbook:block/reactor_core/{name}_{face}' for face in FACES}
-    textures['particle'] = textures['front']
+    machine = name.split('_')[2]
+    prefix = 'create_spellbook:block/reactor_core/'
+    textures = {f: prefix + name + '_' + f for f in FACES}
+    textures.update(particle=textures['front'], lining=prefix+'energy_crystal_edge')
+    window = lens(machine, 'front')[0]
+    textures[window] = prefix + window
     elements = []
-    directions = {'north': 'front', 'south': 'front', 'east': 'side', 'west': 'side',
-                  'up': 'top', 'down': 'bottom'}
 
-    def box(label, a, b):
-        faces = {}
-        for direction, texture in directions.items():
-            face = {'texture': '#' + texture, 'uv': uv_for(direction, a, b)}
-            axis, boundary = {'west': (0, 0), 'east': (0, 16), 'down': (1, 0),
-                              'up': (1, 16), 'north': (2, 0), 'south': (2, 16)}[direction]
-            if (a if boundary == 0 else b)[axis] == boundary:
-                face['cullface'] = direction
-            faces[direction] = face
-        elements.append({'name': label, 'from': a, 'to': b, 'faces': faces})
+    def slab(label, rect, depth, material, walls=()):
+        # The outward polygon is the precise area visible on this layer. Only
+        # attach exposed return faces, with a one-texel depth on every chamfer.
+        left, top, right, bottom = rect
+        a = xyz(normal, left, top, depth)
+        b = xyz(normal, right, bottom, depth+1)
+        lower = list(map(min, a, b))
+        upper = list(map(max, a, b))
+        faces = {normal: {'uv': list(rect), 'texture': '#'+material}}
+        if depth == 0:
+            faces[normal]['cullface'] = normal
+        for local_axis, toward, color_row in walls:
+            axis = AXES[normal][local_axis] * toward
+            direction = ('east', 'up', 'south')[axis-1] if axis > 0 else ('west', 'down', 'north')[-axis-1]
+            span = [hi-lo for lo, hi in zip(lower, upper)]
+            dx, dy, _ = AXES[direction]
+            width, height = span[abs(dx)-1], span[abs(dy)-1]
+            # Horizontal and vertical runs use matching tone ramps on the trim atlas.
+            if height == 1:
+                uv = [2, color_row, 2+width, color_row+1]
+            else:
+                faces[direction] = {'uv': [2, color_row, 2+height, color_row+1],
+                                    'texture': '#lining', 'rotation': 90}
+                continue
+            faces[direction] = {'uv': uv, 'texture': '#lining'}
+        elements.append({'name': normal+'_'+label, 'from': lower, 'to': upper, 'faces': faces})
 
-    box('recessed_energy_chamber', [2, 2, 2], [14, 14, 14])
-    # Twelve short rails terminate at the eight protectors; no coplanar overlays.
-    for axis in range(3):
-        other = [i for i in range(3) if i != axis]
-        for first, second in itertools.product((0, 14), repeat=2):
-            a = [0, 0, 0]; b = [0, 0, 0]; a[axis] = 3; b[axis] = 13
-            for i, v in zip(other, (first, second)):
-                a[i] = v; b[i] = v + 2
-            box('steel_rail_' + str(len(elements)), a, b)
-    for corner in itertools.product((0, 13), repeat=3):
-        box('arcane_guard_' + str(len(elements)), list(corner), [v + 3 for v in corner])
-    if name == CORES[1]:
-        textures['crystal_edge'] = CRYSTAL_EDGE
-        # 2 model units proud of the recessed chamber, flush with the outer rim.
-        # Back faces terminate inside the chamber and are deliberately omitted.
-        for direction, back, a, b in [
-                ('north', 'south', [5, 5, 0], [11, 11, 2.25]),
-                ('south', 'north', [5, 5, 13.75], [11, 11, 16]),
-                ('west', 'east', [0, 5, 5], [2.25, 11, 11]),
-                ('east', 'west', [13.75, 5, 5], [16, 11, 11])]:
-            box('raised_crystal_' + direction, a, b)
-            faces = elements[-1]['faces']
-            faces.pop(back)
-            for side, face in faces.items():
-                if side != direction:
-                    face['texture'] = '#crystal_edge'
-                    face['uv'] = [0, 0, 16, 16]
-    return {'parent': 'minecraft:block/block', 'ambientocclusion': True,
-            'textures': textures, 'elements': elements}
+    def frame(label, start, cut, depth, material, lip):
+        # Four coplanar strips terminate exactly at the aperture.
+        lo, hi = start, 16-start
+        inner = 16-cut
+        def wall(axis, sign):
+            return [(axis, sign, lip)] if lip is not None else []
+        slab(label+'_upper', (lo, lo, hi, cut), depth, material)
+        slab(label+'_lower', (lo, inner, hi, hi), depth, material)
+        slab(label+'_left', (lo, cut, cut, inner), depth, material, wall(0,1))
+        slab(label+'_right', (inner, cut, hi, inner), depth, material, wall(0,-1))
+        if lip is not None:
+            # The upper and lower returns span the opening only, omitting the corners.
+            for sign, v in [(1,cut),(-1,inner)]:
+                axis = AXES[normal][1]*sign
+                d = ('east','up','south')[axis-1] if axis>0 else ('west','down','north')[-axis-1]
+                a, b = xyz(normal,cut,v,depth), xyz(normal,inner,v,depth+1)
+                # Give the return a solid backing in the trim without drawing an extra cap.
+                axis_i=abs(axis)-1
+                b[axis_i] += -1 if axis>0 else 1
+                face = {'uv':[cut,lip,inner,lip+1],'texture':'#lining'}
+                if abs(AXES[d][0])!=abs(AXES[normal][0]):
+                    face['rotation']=90
+                elements.append({'name': normal+'_'+label+'_return_'+d,
+                                 'from':list(map(min,a,b)), 'to':list(map(max,a,b)), 'faces':{d:face}})
+
+    for normal, face in FACE_KEY.items():
+        key, cut, depth = lens(machine, face)
+        frame('shoe', 0, 2, 0, face, 2)
+        if not key:
+            slab('socket', (2,2,14,14), 1, face)
+            continue
+        frame('seat', 2, cut, 1, face, 6 if depth==2 else None)
+        walls = [(0,-1,10),(0,1,12),(1,-1,9),(1,1,11)] if depth == 0 else []
+        slab(key, (cut,cut,16-cut,16-cut), depth, key, walls)
+    return {'parent':'minecraft:block/block', 'ambientocclusion':True,
+            'textures':textures, 'elements':elements}
 
 
 def generate():
-    target = ASSETS / 'textures/block/reactor_core'; target.mkdir(parents=True, exist_ok=True)
+    TARGET.mkdir(parents=True, exist_ok=True)
     ART.mkdir(parents=True, exist_ok=True)
-    tiles = []
-    animations = []
-    for name in CORES:
-        for face in FACES:
-            frames = VORTEX_FRAMES if face in ('front', 'side') and name == CORES[0] else SHIMMER_FRAMES if face == 'top' else 1
-            images = []
-            for phase in range(frames):
-                image = cavity()
-                if face in ('top', 'bottom'):
-                    diamond(image, dark=face == 'bottom' and name == CORES[0],
-                            phase=(phase + (5 if name == CORES[1] else 0)) % SHIMMER_FRAMES if face == 'top' else None)
-                elif name == CORES[0]:
-                    vortex(image, alternate=face == 'side', phase=phase)
-                else:
-                    crystal(image, alternate=face == 'side')
-                frame(image)
-                images.append(image)
-            sheet = Image.new('RGBA', (64, 64 * frames))
-            for phase, image in enumerate(images):
-                sheet.paste(image, (0, 64 * phase))
-            path = target / f'{name}_{face}.png'; sheet.save(path)
-            metadata = path.with_suffix('.png.mcmeta')
-            if frames > 1:
-                metadata.write_text(json.dumps({'animation': {'width': 64, 'height': 64,
-                    'frametime': 2 if frames == VORTEX_FRAMES else 3, 'interpolate': True,
-                    'frames': list(range(frames))}}, indent=2) + '\n', encoding='utf8')
-                animations.append((name, face, images, 100 if frames == VORTEX_FRAMES else 150))
-            elif metadata.exists():
-                metadata.unlink()
-            tiles.append(images[0])
-        (ASSETS / 'models/block' / f'{name}.json').write_text(
-            json.dumps(model(name), indent=2) + '\n', encoding='utf8')
-    preview = Image.new('RGB', (1024, 512), '#17151d')
-    for i, tile in enumerate(tiles):
-        preview.paste(tile.resize((256, 256), Image.Resampling.NEAREST), ((i % 4) * 256, (i // 4) * 256))
-    preview.save(ART / 'hand-painted-faces.png')
-    crystal_edge().save(target / 'energy_crystal_edge.png')
-    (ART / 'palette.json').write_text(json.dumps({'steel': STEEL, 'arcane_trim': TRIM, 'violet': VIOLET}, indent=2) + '\n', encoding='utf8')
-    # Editable-face preview only; actual in-game model screenshots are separate.
-    preview_frames = []
-    for phase in range(48):
-        image = Image.new('RGB', (768, 256), '#101319')
-        for i, (_, _, frames, duration) in enumerate([animations[0], animations[2], animations[3]]):
-            index = (phase // (duration // 50)) % len(frames)
-            image.paste(frames[index].resize((256, 256), Image.Resampling.NEAREST), (i * 256, 0))
-        preview_frames.append(image)
-    preview_frames[0].save(ART / 'hand-painted-animation.gif', save_all=True,
-                          append_images=preview_frames[1:], duration=50, loop=0, disposal=2)
-    print('Generated hand-authored arcane core faces: 24-frame vortex, 16-frame top gleams, four raised crystals.')
+    proof = Image.new('RGB', (4*160, 2*160), '#16181e')
+    for row, name in enumerate(CORES):
+        machine = name.split('_')[2]
+        for col, face in enumerate(FACES):
+            plate = pixels(PLATES[machine+'_'+face])
+            key, cut, depth = lens(machine, face)
+            if key:
+                plate.paste(insert(key, 0), (cut, cut))
+            plate.save(TARGET / f'{name}_{face}.png')
+            proof.paste(plate.resize((144,144), Image.Resampling.NEAREST), (8+col*160,8+row*160))
+        path = ASSETS / 'models/block' / (name+'.json')
+        path.write_text(json.dumps(model(name), indent=2)+'\n', encoding='utf8')
+    pixels(LINING).save(TARGET/'energy_crystal_edge.png')
+    for key, duration in [('aperture', 3), ('collector', 5)]:
+        frames = len(ARC)//2 if key == 'aperture' else len(FACETS)
+        sheet = Image.new('RGBA', (16, 16*frames))
+        for phase in range(frames):
+            module = insert(key, phase)
+            # Continue the edge into the unused margins to prevent mip colour bleed.
+            pad = (16-module.width)//2
+            tile = Image.new('RGBA',(16,16))
+            for v in range(16):
+                for u in range(16):
+                    i,j = (max(0,min(module.width-1,n-pad)) for n in (u,v))
+                    tile.putpixel((u,v), module.getpixel((i,j)))
+            sheet.paste(tile,(0,phase*16))
+        sheet.save(TARGET/(key+'.png'))
+        metadata = {'animation': {'width':16, 'height':16, 'frametime':duration, 'interpolate':False}}
+        (TARGET/(key+'.png.mcmeta')).write_text(json.dumps(metadata,indent=2)+'\n',encoding='utf8')
+    proof.save(ART/'faces.png')
 
 
 if __name__ == '__main__':

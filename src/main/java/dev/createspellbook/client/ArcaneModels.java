@@ -24,6 +24,7 @@ public final class ArcaneModels {
             create("block/mechanical_drill/head"),ResourceLocation.withDefaultNamespace("block/piston_head"),create("block/mechanical_press/head")};
     public static final ResourceLocation PISTON_BODY=CreateSpellbook.id("block/piston_body");
     public static final ResourceLocation PRESS_BODY=create("block/mechanical_press/block");
+    public static final ResourceLocation FAN_ROTOR=create("block/encased_fan/propeller");
     public static final ResourceLocation CRANK_HANDLE=CreateSpellbook.id("block/arcane_crank_handle");
     public static final ResourceLocation EJECTOR_BLOCK=create("block/weighted_ejector/block");
     public static final ResourceLocation EJECTOR_TOP=create("block/weighted_ejector/top");

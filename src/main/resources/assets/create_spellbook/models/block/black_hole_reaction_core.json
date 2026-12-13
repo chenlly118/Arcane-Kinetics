@@ -6,1440 +6,1474 @@
     "side": "create_spellbook:block/reactor_core/black_hole_reaction_core_side",
     "top": "create_spellbook:block/reactor_core/black_hole_reaction_core_top",
     "bottom": "create_spellbook:block/reactor_core/black_hole_reaction_core_bottom",
-    "particle": "create_spellbook:block/reactor_core/black_hole_reaction_core_front"
+    "particle": "create_spellbook:block/reactor_core/black_hole_reaction_core_front",
+    "lining": "create_spellbook:block/reactor_core/energy_crystal_edge",
+    "aperture": "create_spellbook:block/reactor_core/aperture"
   },
   "elements": [
     {
-      "name": "recessed_energy_chamber",
+      "name": "north_shoe_upper",
       "from": [
-        2,
-        2,
-        2
+        0,
+        14,
+        0
       ],
       "to": [
-        14,
-        14,
-        14
+        16,
+        16,
+        1
       ],
       "faces": {
         "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ],
           "texture": "#front",
-          "uv": [
-            2,
-            2,
-            14,
-            14
-          ]
-        },
-        "south": {
-          "texture": "#front",
-          "uv": [
-            2,
-            2,
-            14,
-            14
-          ]
-        },
-        "east": {
-          "texture": "#side",
-          "uv": [
-            2,
-            2,
-            14,
-            14
-          ]
-        },
-        "west": {
-          "texture": "#side",
-          "uv": [
-            2,
-            2,
-            14,
-            14
-          ]
-        },
-        "up": {
-          "texture": "#top",
-          "uv": [
-            2,
-            2,
-            14,
-            14
-          ]
-        },
-        "down": {
-          "texture": "#bottom",
-          "uv": [
-            2,
-            2,
-            14,
-            14
-          ]
+          "cullface": "north"
         }
       }
     },
     {
-      "name": "steel_rail_1",
+      "name": "north_shoe_lower",
       "from": [
-        3,
+        0,
         0,
         0
       ],
       "to": [
-        13,
+        16,
         2,
-        2
+        1
       ],
       "faces": {
         "north": {
-          "texture": "#front",
           "uv": [
-            3,
+            0,
             14,
-            13,
+            16,
             16
           ],
+          "texture": "#front",
+          "cullface": "north"
+        }
+      }
+    },
+    {
+      "name": "north_shoe_left",
+      "from": [
+        14,
+        2,
+        0
+      ],
+      "to": [
+        16,
+        14,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            2,
+            2,
+            14
+          ],
+          "texture": "#front",
           "cullface": "north"
         },
-        "south": {
-          "texture": "#front",
-          "uv": [
-            3,
-            14,
-            13,
-            16
-          ]
-        },
-        "east": {
-          "texture": "#side",
-          "uv": [
-            14,
-            14,
-            16,
-            16
-          ]
-        },
         "west": {
-          "texture": "#side",
           "uv": [
-            0,
-            14,
             2,
-            16
-          ]
-        },
-        "up": {
-          "texture": "#top",
-          "uv": [
-            3,
-            0,
-            13,
-            2
-          ]
-        },
-        "down": {
-          "texture": "#bottom",
-          "uv": [
-            3,
+            2,
             14,
-            13,
-            16
+            3
           ],
-          "cullface": "down"
+          "texture": "#lining",
+          "rotation": 90
         }
       }
     },
     {
-      "name": "steel_rail_2",
+      "name": "north_shoe_right",
       "from": [
-        3,
         0,
-        14
+        2,
+        0
       ],
       "to": [
-        13,
         2,
-        16
+        14,
+        1
       ],
       "faces": {
         "north": {
-          "texture": "#front",
           "uv": [
-            3,
-            14,
-            13,
-            16
-          ]
-        },
-        "south": {
-          "texture": "#front",
-          "uv": [
-            3,
-            14,
-            13,
-            16
-          ],
-          "cullface": "south"
-        },
-        "east": {
-          "texture": "#side",
-          "uv": [
-            0,
             14,
             2,
-            16
-          ]
-        },
-        "west": {
-          "texture": "#side",
-          "uv": [
-            14,
-            14,
             16,
-            16
-          ]
-        },
-        "up": {
-          "texture": "#top",
-          "uv": [
-            3,
-            14,
-            13,
-            16
-          ]
-        },
-        "down": {
-          "texture": "#bottom",
-          "uv": [
-            3,
-            0,
-            13,
-            2
+            14
           ],
-          "cullface": "down"
+          "texture": "#front",
+          "cullface": "north"
+        },
+        "east": {
+          "uv": [
+            2,
+            2,
+            14,
+            3
+          ],
+          "texture": "#lining",
+          "rotation": 90
         }
       }
     },
     {
-      "name": "steel_rail_3",
+      "name": "north_shoe_return_down",
       "from": [
-        3,
+        2,
         14,
         0
       ],
       "to": [
+        14,
+        15,
+        1
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            3
+          ],
+          "texture": "#lining"
+        }
+      }
+    },
+    {
+      "name": "north_shoe_return_up",
+      "from": [
+        2,
+        1,
+        0
+      ],
+      "to": [
+        14,
+        2,
+        1
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            3
+          ],
+          "texture": "#lining"
+        }
+      }
+    },
+    {
+      "name": "north_seat_upper",
+      "from": [
+        2,
         13,
-        16,
+        1
+      ],
+      "to": [
+        14,
+        14,
         2
       ],
       "faces": {
         "north": {
-          "texture": "#front",
           "uv": [
-            3,
-            0,
-            13,
-            2
-          ],
-          "cullface": "north"
-        },
-        "south": {
-          "texture": "#front",
-          "uv": [
-            3,
-            0,
-            13,
-            2
-          ]
-        },
-        "east": {
-          "texture": "#side",
-          "uv": [
-            14,
-            0,
-            16,
-            2
-          ]
-        },
-        "west": {
-          "texture": "#side",
-          "uv": [
-            0,
-            0,
             2,
-            2
-          ]
-        },
-        "up": {
-          "texture": "#top",
-          "uv": [
-            3,
-            0,
-            13,
-            2
-          ],
-          "cullface": "up"
-        },
-        "down": {
-          "texture": "#bottom",
-          "uv": [
-            3,
+            2,
             14,
-            13,
-            16
-          ]
+            3
+          ],
+          "texture": "#front"
         }
       }
     },
     {
-      "name": "steel_rail_4",
+      "name": "north_seat_lower",
       "from": [
-        3,
-        14,
-        14
+        2,
+        2,
+        1
       ],
       "to": [
-        13,
-        16,
-        16
+        14,
+        3,
+        2
       ],
       "faces": {
         "north": {
-          "texture": "#front",
           "uv": [
-            3,
-            0,
-            13,
-            2
-          ]
-        },
-        "south": {
-          "texture": "#front",
-          "uv": [
-            3,
-            0,
-            13,
-            2
-          ],
-          "cullface": "south"
-        },
-        "east": {
-          "texture": "#side",
-          "uv": [
-            0,
-            0,
             2,
-            2
-          ]
-        },
-        "west": {
-          "texture": "#side",
-          "uv": [
-            14,
-            0,
-            16,
-            2
-          ]
-        },
-        "up": {
-          "texture": "#top",
-          "uv": [
-            3,
-            14,
             13,
-            16
+            14,
+            14
           ],
-          "cullface": "up"
-        },
-        "down": {
-          "texture": "#bottom",
-          "uv": [
-            3,
-            0,
-            13,
-            2
-          ]
+          "texture": "#front"
         }
       }
     },
     {
-      "name": "steel_rail_5",
+      "name": "north_seat_left",
       "from": [
-        0,
+        13,
         3,
-        0
+        1
       ],
       "to": [
-        2,
+        14,
         13,
         2
       ],
       "faces": {
         "north": {
-          "texture": "#front",
           "uv": [
-            14,
+            2,
             3,
-            16,
+            3,
             13
           ],
-          "cullface": "north"
-        },
-        "south": {
-          "texture": "#front",
-          "uv": [
-            0,
-            3,
-            2,
-            13
-          ]
-        },
-        "east": {
-          "texture": "#side",
-          "uv": [
-            14,
-            3,
-            16,
-            13
-          ]
+          "texture": "#front"
         },
         "west": {
-          "texture": "#side",
           "uv": [
-            0,
-            3,
             2,
-            13
+            6,
+            12,
+            7
           ],
-          "cullface": "west"
-        },
-        "up": {
-          "texture": "#top",
-          "uv": [
-            0,
-            0,
-            2,
-            2
-          ]
-        },
-        "down": {
-          "texture": "#bottom",
-          "uv": [
-            0,
-            14,
-            2,
-            16
-          ]
+          "texture": "#lining",
+          "rotation": 90
         }
       }
     },
     {
-      "name": "steel_rail_6",
+      "name": "north_seat_right",
       "from": [
-        0,
-        3,
-        14
-      ],
-      "to": [
         2,
-        13,
-        16
-      ],
-      "faces": {
-        "north": {
-          "texture": "#front",
-          "uv": [
-            14,
-            3,
-            16,
-            13
-          ]
-        },
-        "south": {
-          "texture": "#front",
-          "uv": [
-            0,
-            3,
-            2,
-            13
-          ],
-          "cullface": "south"
-        },
-        "east": {
-          "texture": "#side",
-          "uv": [
-            0,
-            3,
-            2,
-            13
-          ]
-        },
-        "west": {
-          "texture": "#side",
-          "uv": [
-            14,
-            3,
-            16,
-            13
-          ],
-          "cullface": "west"
-        },
-        "up": {
-          "texture": "#top",
-          "uv": [
-            0,
-            14,
-            2,
-            16
-          ]
-        },
-        "down": {
-          "texture": "#bottom",
-          "uv": [
-            0,
-            0,
-            2,
-            2
-          ]
-        }
-      }
-    },
-    {
-      "name": "steel_rail_7",
-      "from": [
-        14,
         3,
-        0
+        1
       ],
       "to": [
-        16,
+        3,
         13,
         2
       ],
       "faces": {
         "north": {
-          "texture": "#front",
           "uv": [
-            0,
+            13,
             3,
-            2,
+            14,
             13
           ],
-          "cullface": "north"
-        },
-        "south": {
-          "texture": "#front",
-          "uv": [
-            14,
-            3,
-            16,
-            13
-          ]
+          "texture": "#front"
         },
         "east": {
-          "texture": "#side",
           "uv": [
-            14,
-            3,
-            16,
-            13
-          ],
-          "cullface": "east"
-        },
-        "west": {
-          "texture": "#side",
-          "uv": [
-            0,
-            3,
             2,
-            13
-          ]
-        },
-        "up": {
-          "texture": "#top",
-          "uv": [
-            14,
-            0,
-            16,
-            2
-          ]
-        },
-        "down": {
-          "texture": "#bottom",
-          "uv": [
-            14,
-            14,
-            16,
-            16
-          ]
+            6,
+            12,
+            7
+          ],
+          "texture": "#lining",
+          "rotation": 90
         }
       }
     },
     {
-      "name": "steel_rail_8",
+      "name": "north_seat_return_down",
+      "from": [
+        3,
+        13,
+        1
+      ],
+      "to": [
+        13,
+        14,
+        2
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            3,
+            6,
+            13,
+            7
+          ],
+          "texture": "#lining"
+        }
+      }
+    },
+    {
+      "name": "north_seat_return_up",
+      "from": [
+        3,
+        2,
+        1
+      ],
+      "to": [
+        13,
+        3,
+        2
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            3,
+            6,
+            13,
+            7
+          ],
+          "texture": "#lining"
+        }
+      }
+    },
+    {
+      "name": "north_aperture",
+      "from": [
+        3,
+        3,
+        2
+      ],
+      "to": [
+        13,
+        13,
+        3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#aperture"
+        }
+      }
+    },
+    {
+      "name": "south_shoe_upper",
+      "from": [
+        0,
+        14,
+        15
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ],
+          "texture": "#front",
+          "cullface": "south"
+        }
+      }
+    },
+    {
+      "name": "south_shoe_lower",
+      "from": [
+        0,
+        0,
+        15
+      ],
+      "to": [
+        16,
+        2,
+        16
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            14,
+            16,
+            16
+          ],
+          "texture": "#front",
+          "cullface": "south"
+        }
+      }
+    },
+    {
+      "name": "south_shoe_left",
+      "from": [
+        0,
+        2,
+        15
+      ],
+      "to": [
+        2,
+        14,
+        16
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            2,
+            2,
+            14
+          ],
+          "texture": "#front",
+          "cullface": "south"
+        },
+        "east": {
+          "uv": [
+            2,
+            2,
+            14,
+            3
+          ],
+          "texture": "#lining",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "south_shoe_right",
       "from": [
         14,
+        2,
+        15
+      ],
+      "to": [
+        16,
+        14,
+        16
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            14,
+            2,
+            16,
+            14
+          ],
+          "texture": "#front",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            2,
+            2,
+            14,
+            3
+          ],
+          "texture": "#lining",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "south_shoe_return_down",
+      "from": [
+        2,
+        14,
+        15
+      ],
+      "to": [
+        14,
+        15,
+        16
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            3
+          ],
+          "texture": "#lining"
+        }
+      }
+    },
+    {
+      "name": "south_shoe_return_up",
+      "from": [
+        2,
+        1,
+        15
+      ],
+      "to": [
+        14,
+        2,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            3
+          ],
+          "texture": "#lining"
+        }
+      }
+    },
+    {
+      "name": "south_seat_upper",
+      "from": [
+        2,
+        13,
+        14
+      ],
+      "to": [
+        14,
+        14,
+        15
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            2,
+            2,
+            14,
+            3
+          ],
+          "texture": "#front"
+        }
+      }
+    },
+    {
+      "name": "south_seat_lower",
+      "from": [
+        2,
+        2,
+        14
+      ],
+      "to": [
+        14,
+        3,
+        15
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            2,
+            13,
+            14,
+            14
+          ],
+          "texture": "#front"
+        }
+      }
+    },
+    {
+      "name": "south_seat_left",
+      "from": [
+        2,
         3,
         14
       ],
       "to": [
-        16,
+        3,
         13,
+        15
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            2,
+            3,
+            3,
+            13
+          ],
+          "texture": "#front"
+        },
+        "east": {
+          "uv": [
+            2,
+            6,
+            12,
+            7
+          ],
+          "texture": "#lining",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "south_seat_right",
+      "from": [
+        13,
+        3,
+        14
+      ],
+      "to": [
+        14,
+        13,
+        15
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            13,
+            3,
+            14,
+            13
+          ],
+          "texture": "#front"
+        },
+        "west": {
+          "uv": [
+            2,
+            6,
+            12,
+            7
+          ],
+          "texture": "#lining",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "south_seat_return_down",
+      "from": [
+        3,
+        13,
+        14
+      ],
+      "to": [
+        13,
+        14,
+        15
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            3,
+            6,
+            13,
+            7
+          ],
+          "texture": "#lining"
+        }
+      }
+    },
+    {
+      "name": "south_seat_return_up",
+      "from": [
+        3,
+        2,
+        14
+      ],
+      "to": [
+        13,
+        3,
+        15
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            3,
+            6,
+            13,
+            7
+          ],
+          "texture": "#lining"
+        }
+      }
+    },
+    {
+      "name": "south_aperture",
+      "from": [
+        3,
+        3,
+        13
+      ],
+      "to": [
+        13,
+        13,
+        14
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#aperture"
+        }
+      }
+    },
+    {
+      "name": "west_shoe_upper",
+      "from": [
+        0,
+        14,
+        0
+      ],
+      "to": [
+        1,
+        16,
         16
       ],
       "faces": {
-        "north": {
-          "texture": "#front",
-          "uv": [
-            0,
-            3,
-            2,
-            13
-          ]
-        },
-        "south": {
-          "texture": "#front",
-          "uv": [
-            14,
-            3,
-            16,
-            13
-          ],
-          "cullface": "south"
-        },
-        "east": {
-          "texture": "#side",
-          "uv": [
-            0,
-            3,
-            2,
-            13
-          ],
-          "cullface": "east"
-        },
         "west": {
-          "texture": "#side",
           "uv": [
-            14,
-            3,
-            16,
-            13
-          ]
-        },
-        "up": {
-          "texture": "#top",
-          "uv": [
-            14,
-            14,
-            16,
-            16
-          ]
-        },
-        "down": {
-          "texture": "#bottom",
-          "uv": [
-            14,
+            0,
             0,
             16,
             2
-          ]
-        }
-      }
-    },
-    {
-      "name": "steel_rail_9",
-      "from": [
-        0,
-        0,
-        3
-      ],
-      "to": [
-        2,
-        2,
-        13
-      ],
-      "faces": {
-        "north": {
-          "texture": "#front",
-          "uv": [
-            14,
-            14,
-            16,
-            16
-          ]
-        },
-        "south": {
-          "texture": "#front",
-          "uv": [
-            0,
-            14,
-            2,
-            16
-          ]
-        },
-        "east": {
-          "texture": "#side",
-          "uv": [
-            3,
-            14,
-            13,
-            16
-          ]
-        },
-        "west": {
-          "texture": "#side",
-          "uv": [
-            3,
-            14,
-            13,
-            16
           ],
+          "texture": "#side",
           "cullface": "west"
-        },
-        "up": {
-          "texture": "#top",
-          "uv": [
-            0,
-            3,
-            2,
-            13
-          ]
-        },
-        "down": {
-          "texture": "#bottom",
-          "uv": [
-            0,
-            3,
-            2,
-            13
-          ],
-          "cullface": "down"
         }
       }
     },
     {
-      "name": "steel_rail_10",
-      "from": [
-        0,
-        14,
-        3
-      ],
-      "to": [
-        2,
-        16,
-        13
-      ],
-      "faces": {
-        "north": {
-          "texture": "#front",
-          "uv": [
-            14,
-            0,
-            16,
-            2
-          ]
-        },
-        "south": {
-          "texture": "#front",
-          "uv": [
-            0,
-            0,
-            2,
-            2
-          ]
-        },
-        "east": {
-          "texture": "#side",
-          "uv": [
-            3,
-            0,
-            13,
-            2
-          ]
-        },
-        "west": {
-          "texture": "#side",
-          "uv": [
-            3,
-            0,
-            13,
-            2
-          ],
-          "cullface": "west"
-        },
-        "up": {
-          "texture": "#top",
-          "uv": [
-            0,
-            3,
-            2,
-            13
-          ],
-          "cullface": "up"
-        },
-        "down": {
-          "texture": "#bottom",
-          "uv": [
-            0,
-            3,
-            2,
-            13
-          ]
-        }
-      }
-    },
-    {
-      "name": "steel_rail_11",
-      "from": [
-        14,
-        0,
-        3
-      ],
-      "to": [
-        16,
-        2,
-        13
-      ],
-      "faces": {
-        "north": {
-          "texture": "#front",
-          "uv": [
-            0,
-            14,
-            2,
-            16
-          ]
-        },
-        "south": {
-          "texture": "#front",
-          "uv": [
-            14,
-            14,
-            16,
-            16
-          ]
-        },
-        "east": {
-          "texture": "#side",
-          "uv": [
-            3,
-            14,
-            13,
-            16
-          ],
-          "cullface": "east"
-        },
-        "west": {
-          "texture": "#side",
-          "uv": [
-            3,
-            14,
-            13,
-            16
-          ]
-        },
-        "up": {
-          "texture": "#top",
-          "uv": [
-            14,
-            3,
-            16,
-            13
-          ]
-        },
-        "down": {
-          "texture": "#bottom",
-          "uv": [
-            14,
-            3,
-            16,
-            13
-          ],
-          "cullface": "down"
-        }
-      }
-    },
-    {
-      "name": "steel_rail_12",
-      "from": [
-        14,
-        14,
-        3
-      ],
-      "to": [
-        16,
-        16,
-        13
-      ],
-      "faces": {
-        "north": {
-          "texture": "#front",
-          "uv": [
-            0,
-            0,
-            2,
-            2
-          ]
-        },
-        "south": {
-          "texture": "#front",
-          "uv": [
-            14,
-            0,
-            16,
-            2
-          ]
-        },
-        "east": {
-          "texture": "#side",
-          "uv": [
-            3,
-            0,
-            13,
-            2
-          ],
-          "cullface": "east"
-        },
-        "west": {
-          "texture": "#side",
-          "uv": [
-            3,
-            0,
-            13,
-            2
-          ]
-        },
-        "up": {
-          "texture": "#top",
-          "uv": [
-            14,
-            3,
-            16,
-            13
-          ],
-          "cullface": "up"
-        },
-        "down": {
-          "texture": "#bottom",
-          "uv": [
-            14,
-            3,
-            16,
-            13
-          ]
-        }
-      }
-    },
-    {
-      "name": "arcane_guard_13",
+      "name": "west_shoe_lower",
       "from": [
         0,
         0,
         0
       ],
       "to": [
-        3,
-        3,
-        3
-      ],
-      "faces": {
-        "north": {
-          "texture": "#front",
-          "uv": [
-            13,
-            13,
-            16,
-            16
-          ],
-          "cullface": "north"
-        },
-        "south": {
-          "texture": "#front",
-          "uv": [
-            0,
-            13,
-            3,
-            16
-          ]
-        },
-        "east": {
-          "texture": "#side",
-          "uv": [
-            13,
-            13,
-            16,
-            16
-          ]
-        },
-        "west": {
-          "texture": "#side",
-          "uv": [
-            0,
-            13,
-            3,
-            16
-          ],
-          "cullface": "west"
-        },
-        "up": {
-          "texture": "#top",
-          "uv": [
-            0,
-            0,
-            3,
-            3
-          ]
-        },
-        "down": {
-          "texture": "#bottom",
-          "uv": [
-            0,
-            13,
-            3,
-            16
-          ],
-          "cullface": "down"
-        }
-      }
-    },
-    {
-      "name": "arcane_guard_14",
-      "from": [
-        0,
-        0,
-        13
-      ],
-      "to": [
-        3,
-        3,
+        1,
+        2,
         16
       ],
       "faces": {
-        "north": {
-          "texture": "#front",
-          "uv": [
-            13,
-            13,
-            16,
-            16
-          ]
-        },
-        "south": {
-          "texture": "#front",
-          "uv": [
-            0,
-            13,
-            3,
-            16
-          ],
-          "cullface": "south"
-        },
-        "east": {
-          "texture": "#side",
-          "uv": [
-            0,
-            13,
-            3,
-            16
-          ]
-        },
         "west": {
-          "texture": "#side",
           "uv": [
-            13,
-            13,
+            0,
+            14,
             16,
             16
           ],
+          "texture": "#side",
           "cullface": "west"
-        },
-        "up": {
-          "texture": "#top",
-          "uv": [
-            0,
-            13,
-            3,
-            16
-          ]
-        },
-        "down": {
-          "texture": "#bottom",
-          "uv": [
-            0,
-            0,
-            3,
-            3
-          ],
-          "cullface": "down"
         }
       }
     },
     {
-      "name": "arcane_guard_15",
+      "name": "west_shoe_left",
       "from": [
         0,
-        13,
+        2,
         0
       ],
       "to": [
-        3,
-        16,
-        3
+        1,
+        14,
+        2
       ],
       "faces": {
-        "north": {
-          "texture": "#front",
-          "uv": [
-            13,
-            0,
-            16,
-            3
-          ],
-          "cullface": "north"
-        },
-        "south": {
-          "texture": "#front",
-          "uv": [
-            0,
-            0,
-            3,
-            3
-          ]
-        },
-        "east": {
-          "texture": "#side",
-          "uv": [
-            13,
-            0,
-            16,
-            3
-          ]
-        },
         "west": {
-          "texture": "#side",
           "uv": [
             0,
-            0,
-            3,
-            3
+            2,
+            2,
+            14
           ],
+          "texture": "#side",
           "cullface": "west"
         },
-        "up": {
-          "texture": "#top",
+        "south": {
           "uv": [
-            0,
-            0,
-            3,
+            2,
+            2,
+            14,
             3
           ],
-          "cullface": "up"
-        },
-        "down": {
-          "texture": "#bottom",
-          "uv": [
-            0,
-            13,
-            3,
-            16
-          ]
+          "texture": "#lining",
+          "rotation": 90
         }
       }
     },
     {
-      "name": "arcane_guard_16",
+      "name": "west_shoe_right",
       "from": [
         0,
-        13,
-        13
+        2,
+        14
       ],
       "to": [
-        3,
-        16,
+        1,
+        14,
         16
       ],
       "faces": {
-        "north": {
-          "texture": "#front",
-          "uv": [
-            13,
-            0,
-            16,
-            3
-          ]
-        },
-        "south": {
-          "texture": "#front",
-          "uv": [
-            0,
-            0,
-            3,
-            3
-          ],
-          "cullface": "south"
-        },
-        "east": {
-          "texture": "#side",
-          "uv": [
-            0,
-            0,
-            3,
-            3
-          ]
-        },
         "west": {
-          "texture": "#side",
           "uv": [
-            13,
-            0,
+            14,
+            2,
             16,
-            3
+            14
           ],
+          "texture": "#side",
           "cullface": "west"
         },
-        "up": {
-          "texture": "#top",
+        "north": {
           "uv": [
-            0,
-            13,
-            3,
-            16
-          ],
-          "cullface": "up"
-        },
-        "down": {
-          "texture": "#bottom",
-          "uv": [
-            0,
-            0,
-            3,
+            2,
+            2,
+            14,
             3
-          ]
+          ],
+          "texture": "#lining",
+          "rotation": 90
         }
       }
     },
     {
-      "name": "arcane_guard_17",
+      "name": "west_shoe_return_down",
       "from": [
-        13,
         0,
-        0
+        14,
+        2
       ],
       "to": [
-        16,
+        1,
+        15,
+        14
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            3
+          ],
+          "texture": "#lining",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "west_shoe_return_up",
+      "from": [
+        0,
+        1,
+        2
+      ],
+      "to": [
+        1,
+        2,
+        14
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            3
+          ],
+          "texture": "#lining",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "west_seat_upper",
+      "from": [
+        1,
+        13,
+        2
+      ],
+      "to": [
+        2,
+        14,
+        14
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            2,
+            2,
+            14,
+            3
+          ],
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "name": "west_seat_lower",
+      "from": [
+        1,
+        2,
+        2
+      ],
+      "to": [
+        2,
         3,
+        14
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            2,
+            13,
+            14,
+            14
+          ],
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "name": "west_seat_left",
+      "from": [
+        1,
+        3,
+        2
+      ],
+      "to": [
+        2,
+        13,
         3
       ],
       "faces": {
-        "north": {
-          "texture": "#front",
+        "west": {
           "uv": [
-            0,
-            13,
+            2,
             3,
-            16
+            3,
+            13
           ],
-          "cullface": "north"
+          "texture": "#side"
         },
         "south": {
-          "texture": "#front",
           "uv": [
-            13,
-            13,
-            16,
-            16
-          ]
-        },
-        "east": {
-          "texture": "#side",
-          "uv": [
-            13,
-            13,
-            16,
-            16
+            2,
+            6,
+            12,
+            7
           ],
-          "cullface": "east"
-        },
-        "west": {
-          "texture": "#side",
-          "uv": [
-            0,
-            13,
-            3,
-            16
-          ]
-        },
-        "up": {
-          "texture": "#top",
-          "uv": [
-            13,
-            0,
-            16,
-            3
-          ]
-        },
-        "down": {
-          "texture": "#bottom",
-          "uv": [
-            13,
-            13,
-            16,
-            16
-          ],
-          "cullface": "down"
+          "texture": "#lining",
+          "rotation": 90
         }
       }
     },
     {
-      "name": "arcane_guard_18",
+      "name": "west_seat_right",
       "from": [
-        13,
-        0,
+        1,
+        3,
         13
       ],
       "to": [
-        16,
-        3,
-        16
+        2,
+        13,
+        14
       ],
       "faces": {
-        "north": {
-          "texture": "#front",
-          "uv": [
-            0,
-            13,
-            3,
-            16
-          ]
-        },
-        "south": {
-          "texture": "#front",
-          "uv": [
-            13,
-            13,
-            16,
-            16
-          ],
-          "cullface": "south"
-        },
-        "east": {
-          "texture": "#side",
-          "uv": [
-            0,
-            13,
-            3,
-            16
-          ],
-          "cullface": "east"
-        },
         "west": {
-          "texture": "#side",
           "uv": [
             13,
-            13,
-            16,
-            16
-          ]
-        },
-        "up": {
-          "texture": "#top",
-          "uv": [
-            13,
-            13,
-            16,
-            16
-          ]
-        },
-        "down": {
-          "texture": "#bottom",
-          "uv": [
-            13,
-            0,
-            16,
-            3
+            3,
+            14,
+            13
           ],
-          "cullface": "down"
+          "texture": "#side"
+        },
+        "north": {
+          "uv": [
+            2,
+            6,
+            12,
+            7
+          ],
+          "texture": "#lining",
+          "rotation": 90
         }
       }
     },
     {
-      "name": "arcane_guard_19",
+      "name": "west_seat_return_down",
       "from": [
+        1,
         13,
+        3
+      ],
+      "to": [
+        2,
+        14,
+        13
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            3,
+            6,
+            13,
+            7
+          ],
+          "texture": "#lining",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "west_seat_return_up",
+      "from": [
+        1,
+        2,
+        3
+      ],
+      "to": [
+        2,
+        3,
+        13
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            3,
+            6,
+            13,
+            7
+          ],
+          "texture": "#lining",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "west_aperture",
+      "from": [
+        2,
+        3,
+        3
+      ],
+      "to": [
+        3,
         13,
+        13
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#aperture"
+        }
+      }
+    },
+    {
+      "name": "east_shoe_upper",
+      "from": [
+        15,
+        14,
         0
       ],
       "to": [
         16,
         16,
-        3
+        16
       ],
       "faces": {
-        "north": {
-          "texture": "#front",
-          "uv": [
-            0,
-            0,
-            3,
-            3
-          ],
-          "cullface": "north"
-        },
-        "south": {
-          "texture": "#front",
-          "uv": [
-            13,
-            0,
-            16,
-            3
-          ]
-        },
         "east": {
-          "texture": "#side",
           "uv": [
-            13,
+            0,
             0,
             16,
-            3
+            2
           ],
+          "texture": "#side",
           "cullface": "east"
-        },
-        "west": {
-          "texture": "#side",
-          "uv": [
-            0,
-            0,
-            3,
-            3
-          ]
-        },
-        "up": {
-          "texture": "#top",
-          "uv": [
-            13,
-            0,
-            16,
-            3
-          ],
-          "cullface": "up"
-        },
-        "down": {
-          "texture": "#bottom",
-          "uv": [
-            13,
-            13,
-            16,
-            16
-          ]
         }
       }
     },
     {
-      "name": "arcane_guard_20",
+      "name": "east_shoe_lower",
+      "from": [
+        15,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        2,
+        16
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            14,
+            16,
+            16
+          ],
+          "texture": "#side",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "name": "east_shoe_left",
+      "from": [
+        15,
+        2,
+        14
+      ],
+      "to": [
+        16,
+        14,
+        16
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            2,
+            2,
+            14
+          ],
+          "texture": "#side",
+          "cullface": "east"
+        },
+        "north": {
+          "uv": [
+            2,
+            2,
+            14,
+            3
+          ],
+          "texture": "#lining",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "east_shoe_right",
+      "from": [
+        15,
+        2,
+        0
+      ],
+      "to": [
+        16,
+        14,
+        2
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            14,
+            2,
+            16,
+            14
+          ],
+          "texture": "#side",
+          "cullface": "east"
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            14,
+            3
+          ],
+          "texture": "#lining",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "east_shoe_return_down",
+      "from": [
+        15,
+        14,
+        2
+      ],
+      "to": [
+        16,
+        15,
+        14
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            3
+          ],
+          "texture": "#lining",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "east_shoe_return_up",
+      "from": [
+        15,
+        1,
+        2
+      ],
+      "to": [
+        16,
+        2,
+        14
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            3
+          ],
+          "texture": "#lining",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "east_seat_upper",
+      "from": [
+        14,
+        13,
+        2
+      ],
+      "to": [
+        15,
+        14,
+        14
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            2,
+            2,
+            14,
+            3
+          ],
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "name": "east_seat_lower",
+      "from": [
+        14,
+        2,
+        2
+      ],
+      "to": [
+        15,
+        3,
+        14
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            2,
+            13,
+            14,
+            14
+          ],
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "name": "east_seat_left",
+      "from": [
+        14,
+        3,
+        13
+      ],
+      "to": [
+        15,
+        13,
+        14
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            2,
+            3,
+            3,
+            13
+          ],
+          "texture": "#side"
+        },
+        "north": {
+          "uv": [
+            2,
+            6,
+            12,
+            7
+          ],
+          "texture": "#lining",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "east_seat_right",
+      "from": [
+        14,
+        3,
+        2
+      ],
+      "to": [
+        15,
+        13,
+        3
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            13,
+            3,
+            14,
+            13
+          ],
+          "texture": "#side"
+        },
+        "south": {
+          "uv": [
+            2,
+            6,
+            12,
+            7
+          ],
+          "texture": "#lining",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "east_seat_return_down",
+      "from": [
+        14,
+        13,
+        3
+      ],
+      "to": [
+        15,
+        14,
+        13
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            3,
+            6,
+            13,
+            7
+          ],
+          "texture": "#lining",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "east_seat_return_up",
+      "from": [
+        14,
+        2,
+        3
+      ],
+      "to": [
+        15,
+        3,
+        13
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            3,
+            6,
+            13,
+            7
+          ],
+          "texture": "#lining",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "east_aperture",
       "from": [
         13,
+        3,
+        3
+      ],
+      "to": [
+        14,
         13,
         13
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#aperture"
+        }
+      }
+    },
+    {
+      "name": "up_shoe_upper",
+      "from": [
+        0,
+        15,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        2
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ],
+          "texture": "#top",
+          "cullface": "up"
+        }
+      }
+    },
+    {
+      "name": "up_shoe_lower",
+      "from": [
+        0,
+        15,
+        14
       ],
       "to": [
         16,
@@ -1447,62 +1481,507 @@
         16
       ],
       "faces": {
-        "north": {
-          "texture": "#front",
-          "uv": [
-            0,
-            0,
-            3,
-            3
-          ]
-        },
-        "south": {
-          "texture": "#front",
-          "uv": [
-            13,
-            0,
-            16,
-            3
-          ],
-          "cullface": "south"
-        },
-        "east": {
-          "texture": "#side",
-          "uv": [
-            0,
-            0,
-            3,
-            3
-          ],
-          "cullface": "east"
-        },
-        "west": {
-          "texture": "#side",
-          "uv": [
-            13,
-            0,
-            16,
-            3
-          ]
-        },
         "up": {
-          "texture": "#top",
           "uv": [
-            13,
-            13,
+            0,
+            14,
             16,
             16
           ],
+          "texture": "#top",
+          "cullface": "up"
+        }
+      }
+    },
+    {
+      "name": "up_shoe_left",
+      "from": [
+        0,
+        15,
+        2
+      ],
+      "to": [
+        2,
+        16,
+        14
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            2,
+            2,
+            14
+          ],
+          "texture": "#top",
           "cullface": "up"
         },
-        "down": {
-          "texture": "#bottom",
+        "east": {
           "uv": [
-            13,
+            2,
+            2,
+            14,
+            3
+          ],
+          "texture": "#lining"
+        }
+      }
+    },
+    {
+      "name": "up_shoe_right",
+      "from": [
+        14,
+        15,
+        2
+      ],
+      "to": [
+        16,
+        16,
+        14
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            14,
+            2,
+            16,
+            14
+          ],
+          "texture": "#top",
+          "cullface": "up"
+        },
+        "west": {
+          "uv": [
+            2,
+            2,
+            14,
+            3
+          ],
+          "texture": "#lining"
+        }
+      }
+    },
+    {
+      "name": "up_shoe_return_south",
+      "from": [
+        2,
+        15,
+        1
+      ],
+      "to": [
+        14,
+        16,
+        2
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            2,
+            2,
+            14,
+            3
+          ],
+          "texture": "#lining"
+        }
+      }
+    },
+    {
+      "name": "up_shoe_return_north",
+      "from": [
+        2,
+        15,
+        14
+      ],
+      "to": [
+        14,
+        16,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            14,
+            3
+          ],
+          "texture": "#lining"
+        }
+      }
+    },
+    {
+      "name": "up_socket",
+      "from": [
+        2,
+        14,
+        2
+      ],
+      "to": [
+        14,
+        15,
+        14
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#top"
+        }
+      }
+    },
+    {
+      "name": "down_shoe_upper",
+      "from": [
+        0,
+        0,
+        14
+      ],
+      "to": [
+        16,
+        1,
+        16
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
             0,
             16,
+            2
+          ],
+          "texture": "#bottom",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "down_shoe_lower",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        1,
+        2
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            14,
+            16,
+            16
+          ],
+          "texture": "#bottom",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "down_shoe_left",
+      "from": [
+        0,
+        0,
+        2
+      ],
+      "to": [
+        2,
+        1,
+        14
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            2,
+            2,
+            14
+          ],
+          "texture": "#bottom",
+          "cullface": "down"
+        },
+        "east": {
+          "uv": [
+            2,
+            2,
+            14,
             3
-          ]
+          ],
+          "texture": "#lining"
+        }
+      }
+    },
+    {
+      "name": "down_shoe_right",
+      "from": [
+        14,
+        0,
+        2
+      ],
+      "to": [
+        16,
+        1,
+        14
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            14,
+            2,
+            16,
+            14
+          ],
+          "texture": "#bottom",
+          "cullface": "down"
+        },
+        "west": {
+          "uv": [
+            2,
+            2,
+            14,
+            3
+          ],
+          "texture": "#lining"
+        }
+      }
+    },
+    {
+      "name": "down_shoe_return_north",
+      "from": [
+        2,
+        0,
+        14
+      ],
+      "to": [
+        14,
+        1,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            14,
+            3
+          ],
+          "texture": "#lining"
+        }
+      }
+    },
+    {
+      "name": "down_shoe_return_south",
+      "from": [
+        2,
+        0,
+        1
+      ],
+      "to": [
+        14,
+        1,
+        2
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            2,
+            2,
+            14,
+            3
+          ],
+          "texture": "#lining"
+        }
+      }
+    },
+    {
+      "name": "down_seat_upper",
+      "from": [
+        2,
+        1,
+        13
+      ],
+      "to": [
+        14,
+        2,
+        14
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            3
+          ],
+          "texture": "#bottom"
+        }
+      }
+    },
+    {
+      "name": "down_seat_lower",
+      "from": [
+        2,
+        1,
+        2
+      ],
+      "to": [
+        14,
+        2,
+        3
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            2,
+            13,
+            14,
+            14
+          ],
+          "texture": "#bottom"
+        }
+      }
+    },
+    {
+      "name": "down_seat_left",
+      "from": [
+        2,
+        1,
+        3
+      ],
+      "to": [
+        3,
+        2,
+        13
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            2,
+            3,
+            3,
+            13
+          ],
+          "texture": "#bottom"
+        },
+        "east": {
+          "uv": [
+            2,
+            6,
+            12,
+            7
+          ],
+          "texture": "#lining"
+        }
+      }
+    },
+    {
+      "name": "down_seat_right",
+      "from": [
+        13,
+        1,
+        3
+      ],
+      "to": [
+        14,
+        2,
+        13
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            13,
+            3,
+            14,
+            13
+          ],
+          "texture": "#bottom"
+        },
+        "west": {
+          "uv": [
+            2,
+            6,
+            12,
+            7
+          ],
+          "texture": "#lining"
+        }
+      }
+    },
+    {
+      "name": "down_seat_return_north",
+      "from": [
+        3,
+        1,
+        13
+      ],
+      "to": [
+        13,
+        2,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            6,
+            13,
+            7
+          ],
+          "texture": "#lining"
+        }
+      }
+    },
+    {
+      "name": "down_seat_return_south",
+      "from": [
+        3,
+        1,
+        2
+      ],
+      "to": [
+        13,
+        2,
+        3
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            6,
+            13,
+            7
+          ],
+          "texture": "#lining"
+        }
+      }
+    },
+    {
+      "name": "down_aperture",
+      "from": [
+        3,
+        2,
+        3
+      ],
+      "to": [
+        13,
+        3,
+        13
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#aperture"
         }
       }
     }

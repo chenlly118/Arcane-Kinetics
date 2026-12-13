@@ -1,2055 +1,1112 @@
 {
-  "credit": "Clockwork Spellbook - Create x Iron's Spellbooks",
   "texture_size": [
-    16,
-    16
+    32,
+    32
   ],
   "textures": {
-    "particle": "create_spellbook:item/engineers_handbook_cover_base_spellbook_cover",
-    "cover": "create_spellbook:item/engineers_handbook_cover_base_spellbook_cover",
-    "pages": "create_spellbook:item/engineers_handbook_pages",
-    "brass": "create_spellbook:item/engineers_handbook_brass",
-    "andesite": "create_spellbook:item/engineers_handbook_andesite",
-    "wood": "create_spellbook:item/engineers_handbook_wood",
-    "crystal": "create_spellbook:item/engineers_handbook_crystal",
-    "ribbon": "create_spellbook:item/engineers_handbook_ribbon"
+    "binding": "create_spellbook:item/engineers_handbook_binding",
+    "particle": "create_spellbook:item/engineers_handbook_binding"
   },
   "elements": [
     {
-      "name": "back_cover",
+      "name": "front_board",
       "from": [
-        3,
+        2,
         1,
-        5.5
+        9
       ],
       "to": [
-        13,
-        15,
-        6.5
+        14,
+        16,
+        10
       ],
       "faces": {
-        "north": {
-          "texture": "#cover"
-        },
-        "east": {
-          "texture": "#cover"
-        },
         "south": {
-          "texture": "#cover"
+          "uv": [
+            0.0,
+            0.0,
+            6.0,
+            7.5
+          ],
+          "texture": "#binding"
         },
-        "west": {
-          "texture": "#cover"
+        "north": {
+          "uv": [
+            6.0,
+            0.0,
+            12.0,
+            7.5
+          ],
+          "texture": "#binding"
         },
         "up": {
-          "texture": "#cover"
+          "uv": [
+            0.0,
+            7.5,
+            6.0,
+            8.0
+          ],
+          "texture": "#binding"
         },
         "down": {
-          "texture": "#cover"
+          "uv": [
+            0.0,
+            8.5,
+            6.0,
+            9.0
+          ],
+          "texture": "#binding"
+        },
+        "east": {
+          "uv": [
+            15.0,
+            0.0,
+            15.5,
+            7.5
+          ],
+          "texture": "#binding"
+        },
+        "west": {
+          "uv": [
+            13.5,
+            0.0,
+            14.0,
+            7.5
+          ],
+          "texture": "#binding"
         }
       }
     },
     {
-      "name": "front_cover",
+      "name": "back_board",
       "from": [
-        3,
+        2,
         1,
-        9.5
+        6
       ],
       "to": [
-        13,
-        15,
-        10.5
+        14,
+        16,
+        7
       ],
       "faces": {
         "north": {
-          "texture": "#cover"
-        },
-        "east": {
-          "texture": "#cover"
+          "uv": [
+            6.0,
+            0.0,
+            12.0,
+            7.5
+          ],
+          "texture": "#binding"
         },
         "south": {
-          "texture": "#cover"
-        },
-        "west": {
-          "texture": "#cover"
+          "uv": [
+            0.0,
+            0.0,
+            6.0,
+            7.5
+          ],
+          "texture": "#binding"
         },
         "up": {
-          "texture": "#cover"
+          "uv": [
+            0.0,
+            8.0,
+            6.0,
+            8.5
+          ],
+          "texture": "#binding"
         },
         "down": {
-          "texture": "#cover"
+          "uv": [
+            0.0,
+            9.0,
+            6.0,
+            9.5
+          ],
+          "texture": "#binding"
+        },
+        "east": {
+          "uv": [
+            15.5,
+            0.0,
+            16.0,
+            7.5
+          ],
+          "texture": "#binding"
+        },
+        "west": {
+          "uv": [
+            12.0,
+            0.0,
+            12.5,
+            7.5
+          ],
+          "texture": "#binding"
         }
       }
     },
     {
-      "name": "spine",
+      "name": "leather_spine",
       "from": [
-        2.5,
+        2,
         1,
-        5.5
+        7
       ],
       "to": [
         4,
-        15,
-        10.5
+        16,
+        9
       ],
       "faces": {
-        "north": {
-          "texture": "#cover"
-        },
-        "east": {
-          "texture": "#cover"
-        },
-        "south": {
-          "texture": "#cover"
-        },
         "west": {
-          "texture": "#cover"
+          "uv": [
+            12.5,
+            0.0,
+            13.5,
+            7.5
+          ],
+          "texture": "#binding"
         },
         "up": {
-          "texture": "#cover"
+          "uv": [
+            0.0,
+            11.5,
+            1.0,
+            12.5
+          ],
+          "texture": "#binding"
         },
         "down": {
-          "texture": "#cover"
+          "uv": [
+            0.0,
+            12.5,
+            1.0,
+            13.5
+          ],
+          "texture": "#binding"
+        },
+        "east": {
+          "uv": [
+            12.5,
+            0.0,
+            13.5,
+            7.5
+          ],
+          "texture": "#binding"
         }
       }
     },
     {
-      "name": "pages",
+      "name": "signatures",
       "from": [
         4,
         1.5,
-        6.5
+        7
       ],
       "to": [
-        12.6,
-        14.5,
-        9.5
+        13.5,
+        15.5,
+        9
       ],
       "faces": {
-        "north": {
-          "texture": "#pages"
-        },
-        "east": {
-          "texture": "#pages"
-        },
-        "south": {
-          "texture": "#pages"
-        },
-        "west": {
-          "texture": "#pages"
-        },
         "up": {
-          "texture": "#pages"
+          "uv": [
+            0.0,
+            9.5,
+            4.75,
+            10.5
+          ],
+          "texture": "#binding"
         },
         "down": {
-          "texture": "#pages"
+          "uv": [
+            0.0,
+            10.5,
+            4.75,
+            11.5
+          ],
+          "texture": "#binding"
+        },
+        "east": {
+          "uv": [
+            14.0,
+            0.0,
+            15.0,
+            7.0
+          ],
+          "texture": "#binding"
         }
       }
     },
     {
-      "name": "spine_band0",
+      "name": "silk_marker",
       "from": [
-        2.3,
-        4.2,
-        5.3
+        5,
+        -1,
+        7.5
       ],
       "to": [
-        4.1,
-        5.2,
-        10.7
+        7,
+        1.5,
+        8.5
       ],
       "faces": {
+        "south": {
+          "uv": [
+            5.0,
+            9.5,
+            6.0,
+            10.75
+          ],
+          "texture": "#binding"
+        },
         "north": {
-          "texture": "#andesite"
+          "uv": [
+            4.0,
+            13.5,
+            5.0,
+            14.75
+          ],
+          "texture": "#binding"
         },
         "east": {
-          "texture": "#andesite"
-        },
-        "south": {
-          "texture": "#andesite"
+          "uv": [
+            5.0,
+            13.5,
+            5.5,
+            14.75
+          ],
+          "texture": "#binding"
         },
         "west": {
-          "texture": "#andesite"
-        },
-        "up": {
-          "texture": "#andesite"
+          "uv": [
+            5.5,
+            13.5,
+            6.0,
+            14.75
+          ],
+          "texture": "#binding"
         },
         "down": {
-          "texture": "#andesite"
+          "uv": [
+            5.0,
+            15.0,
+            6.0,
+            15.5
+          ],
+          "texture": "#binding"
         }
       }
     },
     {
-      "name": "spine_band1",
+      "name": "head_hinge",
       "from": [
-        2.3,
-        7.5,
-        5.3
+        1.5,
+        11,
+        5.5
       ],
       "to": [
-        4.1,
-        8.5,
-        10.7
-      ],
-      "faces": {
-        "north": {
-          "texture": "#andesite"
-        },
-        "east": {
-          "texture": "#andesite"
-        },
-        "south": {
-          "texture": "#andesite"
-        },
-        "west": {
-          "texture": "#andesite"
-        },
-        "up": {
-          "texture": "#andesite"
-        },
-        "down": {
-          "texture": "#andesite"
-        }
-      }
-    },
-    {
-      "name": "spine_band2",
-      "from": [
-        2.3,
-        10.8,
-        5.3
-      ],
-      "to": [
-        4.1,
-        11.8,
-        10.7
-      ],
-      "faces": {
-        "north": {
-          "texture": "#andesite"
-        },
-        "east": {
-          "texture": "#andesite"
-        },
-        "south": {
-          "texture": "#andesite"
-        },
-        "west": {
-          "texture": "#andesite"
-        },
-        "up": {
-          "texture": "#andesite"
-        },
-        "down": {
-          "texture": "#andesite"
-        }
-      }
-    },
-    {
-      "name": "corner0",
-      "from": [
-        3,
-        1,
+        4,
+        13,
         10.5
       ],
-      "to": [
-        5,
-        3,
-        11
-      ],
       "faces": {
-        "north": {
-          "texture": "#andesite"
-        },
-        "east": {
-          "texture": "#andesite"
-        },
         "south": {
-          "texture": "#andesite"
+          "uv": [
+            13.5,
+            11.0,
+            14.75,
+            12.0
+          ],
+          "texture": "#binding"
+        },
+        "north": {
+          "uv": [
+            13.75,
+            11.0,
+            15.0,
+            12.0
+          ],
+          "texture": "#binding"
         },
         "west": {
-          "texture": "#andesite"
+          "uv": [
+            6.0,
+            9.5,
+            8.5,
+            10.5
+          ],
+          "texture": "#binding"
+        },
+        "east": {
+          "uv": [
+            6.0,
+            9.5,
+            8.5,
+            10.5
+          ],
+          "texture": "#binding"
         },
         "up": {
-          "texture": "#andesite"
+          "uv": [
+            6.0,
+            11.0,
+            7.25,
+            13.5
+          ],
+          "texture": "#binding"
         },
         "down": {
-          "texture": "#andesite"
+          "uv": [
+            6.25,
+            11.0,
+            7.5,
+            13.5
+          ],
+          "texture": "#binding"
         }
       }
     },
     {
-      "name": "corner_rivet0",
+      "name": "head_front_shoe",
       "from": [
-        3.7,
-        1.7,
-        11
+        11,
+        14,
+        10
       ],
       "to": [
-        4.3,
-        2.3,
-        11.3
+        14,
+        16,
+        10.5
       ],
       "faces": {
-        "north": {
-          "texture": "#brass"
-        },
-        "east": {
-          "texture": "#brass"
-        },
         "south": {
-          "texture": "#brass"
-        },
-        "west": {
-          "texture": "#brass"
+          "uv": [
+            4.5,
+            0.0,
+            6.0,
+            1.0
+          ],
+          "texture": "#binding"
         },
         "up": {
-          "texture": "#brass"
+          "uv": [
+            2.5,
+            13.5,
+            4.0,
+            13.75
+          ],
+          "texture": "#binding"
         },
         "down": {
-          "texture": "#brass"
+          "uv": [
+            2.5,
+            14.0,
+            4.0,
+            14.25
+          ],
+          "texture": "#binding"
+        },
+        "west": {
+          "uv": [
+            12.0,
+            10.0,
+            12.25,
+            11.0
+          ],
+          "texture": "#binding"
+        },
+        "east": {
+          "uv": [
+            13.0,
+            9.5,
+            13.25,
+            10.5
+          ],
+          "texture": "#binding"
         }
       }
     },
     {
-      "name": "corner1",
+      "name": "head_back_shoe",
+      "from": [
+        11,
+        14,
+        5.5
+      ],
+      "to": [
+        14,
+        16,
+        6.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.0,
+            0.0,
+            7.5,
+            1.0
+          ],
+          "texture": "#binding"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            13.5,
+            4.0,
+            13.75
+          ],
+          "texture": "#binding"
+        },
+        "down": {
+          "uv": [
+            2.5,
+            14.0,
+            4.0,
+            14.25
+          ],
+          "texture": "#binding"
+        },
+        "west": {
+          "uv": [
+            12.0,
+            10.0,
+            12.25,
+            11.0
+          ],
+          "texture": "#binding"
+        },
+        "east": {
+          "uv": [
+            13.0,
+            9.5,
+            13.25,
+            10.5
+          ],
+          "texture": "#binding"
+        }
+      }
+    },
+    {
+      "name": "tail_hinge",
+      "from": [
+        1.5,
+        4,
+        5.5
+      ],
+      "to": [
+        4,
+        6,
+        10.5
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            13.5,
+            11.0,
+            14.75,
+            12.0
+          ],
+          "texture": "#binding"
+        },
+        "north": {
+          "uv": [
+            13.75,
+            11.0,
+            15.0,
+            12.0
+          ],
+          "texture": "#binding"
+        },
+        "west": {
+          "uv": [
+            6.0,
+            9.5,
+            8.5,
+            10.5
+          ],
+          "texture": "#binding"
+        },
+        "east": {
+          "uv": [
+            6.0,
+            9.5,
+            8.5,
+            10.5
+          ],
+          "texture": "#binding"
+        },
+        "up": {
+          "uv": [
+            6.0,
+            11.0,
+            7.25,
+            13.5
+          ],
+          "texture": "#binding"
+        },
+        "down": {
+          "uv": [
+            6.25,
+            11.0,
+            7.5,
+            13.5
+          ],
+          "texture": "#binding"
+        }
+      }
+    },
+    {
+      "name": "tail_front_shoe",
       "from": [
         11,
         1,
+        10
+      ],
+      "to": [
+        14,
+        3,
         10.5
       ],
-      "to": [
-        13,
-        3,
-        11
-      ],
       "faces": {
-        "north": {
-          "texture": "#andesite"
-        },
-        "east": {
-          "texture": "#andesite"
-        },
         "south": {
-          "texture": "#andesite"
-        },
-        "west": {
-          "texture": "#andesite"
+          "uv": [
+            4.5,
+            6.5,
+            6.0,
+            7.5
+          ],
+          "texture": "#binding"
         },
         "up": {
-          "texture": "#andesite"
+          "uv": [
+            2.5,
+            13.5,
+            4.0,
+            13.75
+          ],
+          "texture": "#binding"
         },
         "down": {
-          "texture": "#andesite"
+          "uv": [
+            2.5,
+            14.0,
+            4.0,
+            14.25
+          ],
+          "texture": "#binding"
+        },
+        "west": {
+          "uv": [
+            12.0,
+            10.0,
+            12.25,
+            11.0
+          ],
+          "texture": "#binding"
+        },
+        "east": {
+          "uv": [
+            13.0,
+            9.5,
+            13.25,
+            10.5
+          ],
+          "texture": "#binding"
         }
       }
     },
     {
-      "name": "corner_rivet1",
-      "from": [
-        11.7,
-        1.7,
-        11
-      ],
-      "to": [
-        12.3,
-        2.3,
-        11.3
-      ],
-      "faces": {
-        "north": {
-          "texture": "#brass"
-        },
-        "east": {
-          "texture": "#brass"
-        },
-        "south": {
-          "texture": "#brass"
-        },
-        "west": {
-          "texture": "#brass"
-        },
-        "up": {
-          "texture": "#brass"
-        },
-        "down": {
-          "texture": "#brass"
-        }
-      }
-    },
-    {
-      "name": "corner2",
-      "from": [
-        3,
-        13,
-        10.5
-      ],
-      "to": [
-        5,
-        15,
-        11
-      ],
-      "faces": {
-        "north": {
-          "texture": "#andesite"
-        },
-        "east": {
-          "texture": "#andesite"
-        },
-        "south": {
-          "texture": "#andesite"
-        },
-        "west": {
-          "texture": "#andesite"
-        },
-        "up": {
-          "texture": "#andesite"
-        },
-        "down": {
-          "texture": "#andesite"
-        }
-      }
-    },
-    {
-      "name": "corner_rivet2",
-      "from": [
-        3.7,
-        13.7,
-        11
-      ],
-      "to": [
-        4.3,
-        14.3,
-        11.3
-      ],
-      "faces": {
-        "north": {
-          "texture": "#brass"
-        },
-        "east": {
-          "texture": "#brass"
-        },
-        "south": {
-          "texture": "#brass"
-        },
-        "west": {
-          "texture": "#brass"
-        },
-        "up": {
-          "texture": "#brass"
-        },
-        "down": {
-          "texture": "#brass"
-        }
-      }
-    },
-    {
-      "name": "corner3",
+      "name": "tail_back_shoe",
       "from": [
         11,
+        1,
+        5.5
+      ],
+      "to": [
+        14,
+        3,
+        6.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.0,
+            6.5,
+            7.5,
+            7.5
+          ],
+          "texture": "#binding"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            13.5,
+            4.0,
+            13.75
+          ],
+          "texture": "#binding"
+        },
+        "down": {
+          "uv": [
+            2.5,
+            14.0,
+            4.0,
+            14.25
+          ],
+          "texture": "#binding"
+        },
+        "west": {
+          "uv": [
+            12.0,
+            10.0,
+            12.25,
+            11.0
+          ],
+          "texture": "#binding"
+        },
+        "east": {
+          "uv": [
+            13.0,
+            9.5,
+            13.25,
+            10.5
+          ],
+          "texture": "#binding"
+        }
+      }
+    },
+    {
+      "name": "pivot_collar",
+      "from": [
+        6,
+        10,
+        10
+      ],
+      "to": [
+        10,
         13,
         10.5
       ],
+      "faces": {
+        "south": {
+          "uv": [
+            2.0,
+            1.5,
+            4.0,
+            3.0
+          ],
+          "texture": "#binding"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            11.0,
+            9.5,
+            11.25
+          ],
+          "texture": "#binding"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            12.0,
+            9.5,
+            12.25
+          ],
+          "texture": "#binding"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            11.0,
+            7.75,
+            12.5
+          ],
+          "texture": "#binding"
+        },
+        "east": {
+          "uv": [
+            9.0,
+            11.0,
+            9.25,
+            12.5
+          ],
+          "texture": "#binding"
+        }
+      }
+    },
+    {
+      "name": "amethyst_pivot",
+      "from": [
+        7,
+        10,
+        10.5
+      ],
       "to": [
-        13,
+        9,
+        12,
+        11
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            2.5,
+            2.0,
+            3.5,
+            3.0
+          ],
+          "texture": "#binding"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            2.0,
+            3.5,
+            2.25
+          ],
+          "texture": "#binding"
+        },
+        "down": {
+          "uv": [
+            2.5,
+            2.5,
+            3.5,
+            2.75
+          ],
+          "texture": "#binding"
+        },
+        "west": {
+          "uv": [
+            2.5,
+            2.0,
+            2.75,
+            3.0
+          ],
+          "texture": "#binding"
+        },
+        "east": {
+          "uv": [
+            3.0,
+            2.0,
+            3.25,
+            3.0
+          ],
+          "texture": "#binding"
+        }
+      }
+    },
+    {
+      "name": "dividers_rule",
+      "from": [
+        4,
+        6,
+        10
+      ],
+      "to": [
+        12,
+        7,
+        10.5
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            1.0,
+            4.5,
+            5.0,
+            5.0
+          ],
+          "texture": "#binding"
+        },
+        "up": {
+          "uv": [
+            9.5,
+            11.0,
+            13.5,
+            11.25
+          ],
+          "texture": "#binding"
+        },
+        "down": {
+          "uv": [
+            9.5,
+            12.0,
+            13.5,
+            12.25
+          ],
+          "texture": "#binding"
+        },
+        "west": {
+          "uv": [
+            2.5,
+            13.5,
+            2.75,
+            14.0
+          ],
+          "texture": "#binding"
+        },
+        "east": {
+          "uv": [
+            3.5,
+            14.0,
+            3.75,
+            14.5
+          ],
+          "texture": "#binding"
+        }
+      }
+    },
+    {
+      "name": "buckle",
+      "from": [
+        12,
+        7,
+        10
+      ],
+      "to": [
         15,
-        11
-      ],
-      "faces": {
-        "north": {
-          "texture": "#andesite"
-        },
-        "east": {
-          "texture": "#andesite"
-        },
-        "south": {
-          "texture": "#andesite"
-        },
-        "west": {
-          "texture": "#andesite"
-        },
-        "up": {
-          "texture": "#andesite"
-        },
-        "down": {
-          "texture": "#andesite"
-        }
-      }
-    },
-    {
-      "name": "corner_rivet3",
-      "from": [
-        11.7,
-        13.7,
-        11
-      ],
-      "to": [
-        12.3,
-        14.3,
-        11.3
-      ],
-      "faces": {
-        "north": {
-          "texture": "#brass"
-        },
-        "east": {
-          "texture": "#brass"
-        },
-        "south": {
-          "texture": "#brass"
-        },
-        "west": {
-          "texture": "#brass"
-        },
-        "up": {
-          "texture": "#brass"
-        },
-        "down": {
-          "texture": "#brass"
-        }
-      }
-    },
-    {
-      "name": "ribbon",
-      "from": [
-        9.5,
-        0,
-        7.6
-      ],
-      "to": [
-        10.7,
-        1.6,
-        8.4
-      ],
-      "faces": {
-        "north": {
-          "texture": "#ribbon"
-        },
-        "east": {
-          "texture": "#ribbon"
-        },
-        "south": {
-          "texture": "#ribbon"
-        },
-        "west": {
-          "texture": "#ribbon"
-        },
-        "up": {
-          "texture": "#ribbon"
-        },
-        "down": {
-          "texture": "#ribbon"
-        }
-      }
-    },
-    {
-      "name": "ribbon_tip",
-      "from": [
-        9.9,
-        -0.8,
-        7.7
-      ],
-      "to": [
-        10.3,
-        0,
-        8.3
-      ],
-      "faces": {
-        "north": {
-          "texture": "#ribbon"
-        },
-        "east": {
-          "texture": "#ribbon"
-        },
-        "south": {
-          "texture": "#ribbon"
-        },
-        "west": {
-          "texture": "#ribbon"
-        },
-        "up": {
-          "texture": "#ribbon"
-        },
-        "down": {
-          "texture": "#ribbon"
-        }
-      }
-    },
-    {
-      "name": "big_gear_disc0",
-      "from": [
-        4.9,
-        6.05,
+        10,
         10.5
       ],
-      "to": [
-        12.1,
-        7.55,
-        11.4
-      ],
       "faces": {
-        "north": {
-          "texture": "#wood"
-        },
-        "east": {
-          "texture": "#wood"
-        },
         "south": {
-          "texture": "#wood"
-        },
-        "west": {
-          "texture": "#wood"
+          "uv": [
+            8.5,
+            9.5,
+            10.0,
+            11.0
+          ],
+          "texture": "#binding"
         },
         "up": {
-          "texture": "#wood"
+          "uv": [
+            2.5,
+            13.5,
+            4.0,
+            13.75
+          ],
+          "texture": "#binding"
         },
         "down": {
-          "texture": "#wood"
+          "uv": [
+            2.5,
+            15.0,
+            4.0,
+            15.25
+          ],
+          "texture": "#binding"
+        },
+        "east": {
+          "uv": [
+            12.0,
+            9.5,
+            12.25,
+            11.0
+          ],
+          "texture": "#binding"
+        },
+        "west": {
+          "uv": [
+            13.0,
+            9.5,
+            13.25,
+            11.0
+          ],
+          "texture": "#binding"
         }
       }
     },
     {
-      "name": "big_gear_tooth0",
+      "name": "return",
       "from": [
-        4.1,
-        6.4,
-        10.5
+        12,
+        7,
+        5.5
       ],
       "to": [
-        12.9,
-        7.2,
-        11.15
+        15,
+        10,
+        6
       ],
       "faces": {
         "north": {
-          "texture": "#wood"
-        },
-        "east": {
-          "texture": "#wood"
-        },
-        "south": {
-          "texture": "#wood"
-        },
-        "west": {
-          "texture": "#wood"
+          "uv": [
+            13.5,
+            9.5,
+            15.0,
+            11.0
+          ],
+          "texture": "#binding"
         },
         "up": {
-          "texture": "#wood"
+          "uv": [
+            2.5,
+            13.5,
+            4.0,
+            13.75
+          ],
+          "texture": "#binding"
         },
         "down": {
-          "texture": "#wood"
+          "uv": [
+            2.5,
+            14.0,
+            4.0,
+            14.25
+          ],
+          "texture": "#binding"
+        },
+        "east": {
+          "uv": [
+            12.0,
+            9.5,
+            12.25,
+            11.0
+          ],
+          "texture": "#binding"
+        },
+        "west": {
+          "uv": [
+            12.5,
+            9.5,
+            12.75,
+            11.0
+          ],
+          "texture": "#binding"
         }
       }
     },
     {
-      "name": "big_gear_disc1",
+      "name": "clasp",
       "from": [
-        7.75,
-        3.2,
-        10.5
+        14,
+        7,
+        6
       ],
       "to": [
-        9.25,
-        10.4,
-        11.4
+        15,
+        10,
+        10
       ],
       "faces": {
-        "north": {
-          "texture": "#wood"
-        },
         "east": {
-          "texture": "#wood"
-        },
-        "south": {
-          "texture": "#wood"
+          "uv": [
+            10.0,
+            9.5,
+            12.0,
+            11.0
+          ],
+          "texture": "#binding"
         },
         "west": {
-          "texture": "#wood"
+          "uv": [
+            10.0,
+            9.5,
+            12.0,
+            11.0
+          ],
+          "texture": "#binding"
         },
         "up": {
-          "texture": "#wood"
+          "uv": [
+            6.0,
+            7.5,
+            6.5,
+            9.5
+          ],
+          "texture": "#binding"
         },
         "down": {
-          "texture": "#wood"
-        }
-      }
-    },
-    {
-      "name": "big_gear_tooth1",
-      "from": [
-        8.1,
-        2.4,
-        10.5
-      ],
-      "to": [
-        8.9,
-        11.2,
-        11.15
-      ],
-      "faces": {
-        "north": {
-          "texture": "#wood"
-        },
-        "east": {
-          "texture": "#wood"
-        },
-        "south": {
-          "texture": "#wood"
-        },
-        "west": {
-          "texture": "#wood"
-        },
-        "up": {
-          "texture": "#wood"
-        },
-        "down": {
-          "texture": "#wood"
-        }
-      }
-    },
-    {
-      "name": "big_gear_disc2",
-      "from": [
-        4.9,
-        6.05,
-        10.5
-      ],
-      "to": [
-        12.1,
-        7.55,
-        11.4
-      ],
-      "faces": {
-        "north": {
-          "texture": "#wood"
-        },
-        "east": {
-          "texture": "#wood"
-        },
-        "south": {
-          "texture": "#wood"
-        },
-        "west": {
-          "texture": "#wood"
-        },
-        "up": {
-          "texture": "#wood"
-        },
-        "down": {
-          "texture": "#wood"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8.5,
-          6.8,
-          10.95
-        ],
-        "axis": "z",
-        "angle": 45
-      }
-    },
-    {
-      "name": "big_gear_tooth2",
-      "from": [
-        4.1,
-        6.4,
-        10.5
-      ],
-      "to": [
-        12.9,
-        7.2,
-        11.15
-      ],
-      "faces": {
-        "north": {
-          "texture": "#wood"
-        },
-        "east": {
-          "texture": "#wood"
-        },
-        "south": {
-          "texture": "#wood"
-        },
-        "west": {
-          "texture": "#wood"
-        },
-        "up": {
-          "texture": "#wood"
-        },
-        "down": {
-          "texture": "#wood"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8.5,
-          6.8,
-          10.825
-        ],
-        "axis": "z",
-        "angle": 45
-      }
-    },
-    {
-      "name": "big_gear_disc3",
-      "from": [
-        7.75,
-        3.2,
-        10.5
-      ],
-      "to": [
-        9.25,
-        10.4,
-        11.4
-      ],
-      "faces": {
-        "north": {
-          "texture": "#wood"
-        },
-        "east": {
-          "texture": "#wood"
-        },
-        "south": {
-          "texture": "#wood"
-        },
-        "west": {
-          "texture": "#wood"
-        },
-        "up": {
-          "texture": "#wood"
-        },
-        "down": {
-          "texture": "#wood"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8.5,
-          6.8,
-          10.95
-        ],
-        "axis": "z",
-        "angle": 45
-      }
-    },
-    {
-      "name": "big_gear_tooth3",
-      "from": [
-        8.1,
-        2.4,
-        10.5
-      ],
-      "to": [
-        8.9,
-        11.2,
-        11.15
-      ],
-      "faces": {
-        "north": {
-          "texture": "#wood"
-        },
-        "east": {
-          "texture": "#wood"
-        },
-        "south": {
-          "texture": "#wood"
-        },
-        "west": {
-          "texture": "#wood"
-        },
-        "up": {
-          "texture": "#wood"
-        },
-        "down": {
-          "texture": "#wood"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8.5,
-          6.8,
-          10.825
-        ],
-        "axis": "z",
-        "angle": 45
-      }
-    },
-    {
-      "name": "big_gear_disc4",
-      "from": [
-        4.9,
-        6.05,
-        10.5
-      ],
-      "to": [
-        12.1,
-        7.55,
-        11.4
-      ],
-      "faces": {
-        "north": {
-          "texture": "#wood"
-        },
-        "east": {
-          "texture": "#wood"
-        },
-        "south": {
-          "texture": "#wood"
-        },
-        "west": {
-          "texture": "#wood"
-        },
-        "up": {
-          "texture": "#wood"
-        },
-        "down": {
-          "texture": "#wood"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8.5,
-          6.8,
-          10.95
-        ],
-        "axis": "z",
-        "angle": 22.5
-      }
-    },
-    {
-      "name": "big_gear_tooth4",
-      "from": [
-        4.1,
-        6.4,
-        10.5
-      ],
-      "to": [
-        12.9,
-        7.2,
-        11.15
-      ],
-      "faces": {
-        "north": {
-          "texture": "#wood"
-        },
-        "east": {
-          "texture": "#wood"
-        },
-        "south": {
-          "texture": "#wood"
-        },
-        "west": {
-          "texture": "#wood"
-        },
-        "up": {
-          "texture": "#wood"
-        },
-        "down": {
-          "texture": "#wood"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8.5,
-          6.8,
-          10.825
-        ],
-        "axis": "z",
-        "angle": 22.5
-      }
-    },
-    {
-      "name": "big_gear_disc5",
-      "from": [
-        4.9,
-        6.05,
-        10.5
-      ],
-      "to": [
-        12.1,
-        7.55,
-        11.4
-      ],
-      "faces": {
-        "north": {
-          "texture": "#wood"
-        },
-        "east": {
-          "texture": "#wood"
-        },
-        "south": {
-          "texture": "#wood"
-        },
-        "west": {
-          "texture": "#wood"
-        },
-        "up": {
-          "texture": "#wood"
-        },
-        "down": {
-          "texture": "#wood"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8.5,
-          6.8,
-          10.95
-        ],
-        "axis": "z",
-        "angle": -22.5
-      }
-    },
-    {
-      "name": "big_gear_tooth5",
-      "from": [
-        4.1,
-        6.4,
-        10.5
-      ],
-      "to": [
-        12.9,
-        7.2,
-        11.15
-      ],
-      "faces": {
-        "north": {
-          "texture": "#wood"
-        },
-        "east": {
-          "texture": "#wood"
-        },
-        "south": {
-          "texture": "#wood"
-        },
-        "west": {
-          "texture": "#wood"
-        },
-        "up": {
-          "texture": "#wood"
-        },
-        "down": {
-          "texture": "#wood"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8.5,
-          6.8,
-          10.825
-        ],
-        "axis": "z",
-        "angle": -22.5
-      }
-    },
-    {
-      "name": "big_gear_disc6",
-      "from": [
-        7.75,
-        3.2,
-        10.5
-      ],
-      "to": [
-        9.25,
-        10.4,
-        11.4
-      ],
-      "faces": {
-        "north": {
-          "texture": "#wood"
-        },
-        "east": {
-          "texture": "#wood"
-        },
-        "south": {
-          "texture": "#wood"
-        },
-        "west": {
-          "texture": "#wood"
-        },
-        "up": {
-          "texture": "#wood"
-        },
-        "down": {
-          "texture": "#wood"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8.5,
-          6.8,
-          10.95
-        ],
-        "axis": "z",
-        "angle": 22.5
-      }
-    },
-    {
-      "name": "big_gear_tooth6",
-      "from": [
-        8.1,
-        2.4,
-        10.5
-      ],
-      "to": [
-        8.9,
-        11.2,
-        11.15
-      ],
-      "faces": {
-        "north": {
-          "texture": "#wood"
-        },
-        "east": {
-          "texture": "#wood"
-        },
-        "south": {
-          "texture": "#wood"
-        },
-        "west": {
-          "texture": "#wood"
-        },
-        "up": {
-          "texture": "#wood"
-        },
-        "down": {
-          "texture": "#wood"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8.5,
-          6.8,
-          10.825
-        ],
-        "axis": "z",
-        "angle": 22.5
-      }
-    },
-    {
-      "name": "big_gear_disc7",
-      "from": [
-        7.75,
-        3.2,
-        10.5
-      ],
-      "to": [
-        9.25,
-        10.4,
-        11.4
-      ],
-      "faces": {
-        "north": {
-          "texture": "#wood"
-        },
-        "east": {
-          "texture": "#wood"
-        },
-        "south": {
-          "texture": "#wood"
-        },
-        "west": {
-          "texture": "#wood"
-        },
-        "up": {
-          "texture": "#wood"
-        },
-        "down": {
-          "texture": "#wood"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8.5,
-          6.8,
-          10.95
-        ],
-        "axis": "z",
-        "angle": -22.5
-      }
-    },
-    {
-      "name": "big_gear_tooth7",
-      "from": [
-        8.1,
-        2.4,
-        10.5
-      ],
-      "to": [
-        8.9,
-        11.2,
-        11.15
-      ],
-      "faces": {
-        "north": {
-          "texture": "#wood"
-        },
-        "east": {
-          "texture": "#wood"
-        },
-        "south": {
-          "texture": "#wood"
-        },
-        "west": {
-          "texture": "#wood"
-        },
-        "up": {
-          "texture": "#wood"
-        },
-        "down": {
-          "texture": "#wood"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8.5,
-          6.8,
-          10.825
-        ],
-        "axis": "z",
-        "angle": -22.5
-      }
-    },
-    {
-      "name": "big_gear_hub_a",
-      "from": [
-        7.06,
-        5.36,
-        11.4
-      ],
-      "to": [
-        9.94,
-        8.24,
-        11.9
-      ],
-      "faces": {
-        "north": {
-          "texture": "#andesite"
-        },
-        "east": {
-          "texture": "#andesite"
-        },
-        "south": {
-          "texture": "#andesite"
-        },
-        "west": {
-          "texture": "#andesite"
-        },
-        "up": {
-          "texture": "#andesite"
-        },
-        "down": {
-          "texture": "#andesite"
-        }
-      }
-    },
-    {
-      "name": "big_gear_gem",
-      "from": [
-        7.492,
-        5.792,
-        11.9
-      ],
-      "to": [
-        9.508,
-        7.808,
-        12.7
-      ],
-      "faces": {
-        "north": {
-          "texture": "#crystal"
-        },
-        "east": {
-          "texture": "#crystal"
-        },
-        "south": {
-          "texture": "#crystal"
-        },
-        "west": {
-          "texture": "#crystal"
-        },
-        "up": {
-          "texture": "#crystal"
-        },
-        "down": {
-          "texture": "#crystal"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8.5,
-          6.8,
-          12.3
-        ],
-        "axis": "z",
-        "angle": 45
-      }
-    },
-    {
-      "name": "small_gear_disc0",
-      "from": [
-        6.5,
-        11.95,
-        10.5
-      ],
-      "to": [
-        9.9,
-        13.25,
-        11.2
-      ],
-      "faces": {
-        "north": {
-          "texture": "#wood"
-        },
-        "east": {
-          "texture": "#wood"
-        },
-        "south": {
-          "texture": "#wood"
-        },
-        "west": {
-          "texture": "#wood"
-        },
-        "up": {
-          "texture": "#wood"
-        },
-        "down": {
-          "texture": "#wood"
-        }
-      }
-    },
-    {
-      "name": "small_gear_tooth0",
-      "from": [
-        5.9,
-        12.25,
-        10.5
-      ],
-      "to": [
-        10.5,
-        12.95,
-        10.95
-      ],
-      "faces": {
-        "north": {
-          "texture": "#wood"
-        },
-        "east": {
-          "texture": "#wood"
-        },
-        "south": {
-          "texture": "#wood"
-        },
-        "west": {
-          "texture": "#wood"
-        },
-        "up": {
-          "texture": "#wood"
-        },
-        "down": {
-          "texture": "#wood"
-        }
-      }
-    },
-    {
-      "name": "small_gear_disc1",
-      "from": [
-        7.55,
-        10.9,
-        10.5
-      ],
-      "to": [
-        8.85,
-        14.3,
-        11.2
-      ],
-      "faces": {
-        "north": {
-          "texture": "#wood"
-        },
-        "east": {
-          "texture": "#wood"
-        },
-        "south": {
-          "texture": "#wood"
-        },
-        "west": {
-          "texture": "#wood"
-        },
-        "up": {
-          "texture": "#wood"
-        },
-        "down": {
-          "texture": "#wood"
-        }
-      }
-    },
-    {
-      "name": "small_gear_tooth1",
-      "from": [
-        7.85,
-        10.3,
-        10.5
-      ],
-      "to": [
-        8.55,
-        14.9,
-        10.95
-      ],
-      "faces": {
-        "north": {
-          "texture": "#wood"
-        },
-        "east": {
-          "texture": "#wood"
-        },
-        "south": {
-          "texture": "#wood"
-        },
-        "west": {
-          "texture": "#wood"
-        },
-        "up": {
-          "texture": "#wood"
-        },
-        "down": {
-          "texture": "#wood"
-        }
-      }
-    },
-    {
-      "name": "small_gear_disc2",
-      "from": [
-        6.5,
-        11.95,
-        10.5
-      ],
-      "to": [
-        9.9,
-        13.25,
-        11.2
-      ],
-      "faces": {
-        "north": {
-          "texture": "#wood"
-        },
-        "east": {
-          "texture": "#wood"
-        },
-        "south": {
-          "texture": "#wood"
-        },
-        "west": {
-          "texture": "#wood"
-        },
-        "up": {
-          "texture": "#wood"
-        },
-        "down": {
-          "texture": "#wood"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8.2,
-          12.6,
-          10.85
-        ],
-        "axis": "z",
-        "angle": 45
-      }
-    },
-    {
-      "name": "small_gear_tooth2",
-      "from": [
-        5.9,
-        12.25,
-        10.5
-      ],
-      "to": [
-        10.5,
-        12.95,
-        10.95
-      ],
-      "faces": {
-        "north": {
-          "texture": "#wood"
-        },
-        "east": {
-          "texture": "#wood"
-        },
-        "south": {
-          "texture": "#wood"
-        },
-        "west": {
-          "texture": "#wood"
-        },
-        "up": {
-          "texture": "#wood"
-        },
-        "down": {
-          "texture": "#wood"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8.2,
-          12.6,
-          10.725
-        ],
-        "axis": "z",
-        "angle": 45
-      }
-    },
-    {
-      "name": "small_gear_disc3",
-      "from": [
-        7.55,
-        10.9,
-        10.5
-      ],
-      "to": [
-        8.85,
-        14.3,
-        11.2
-      ],
-      "faces": {
-        "north": {
-          "texture": "#wood"
-        },
-        "east": {
-          "texture": "#wood"
-        },
-        "south": {
-          "texture": "#wood"
-        },
-        "west": {
-          "texture": "#wood"
-        },
-        "up": {
-          "texture": "#wood"
-        },
-        "down": {
-          "texture": "#wood"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8.2,
-          12.6,
-          10.85
-        ],
-        "axis": "z",
-        "angle": 45
-      }
-    },
-    {
-      "name": "small_gear_tooth3",
-      "from": [
-        7.85,
-        10.3,
-        10.5
-      ],
-      "to": [
-        8.55,
-        14.9,
-        10.95
-      ],
-      "faces": {
-        "north": {
-          "texture": "#wood"
-        },
-        "east": {
-          "texture": "#wood"
-        },
-        "south": {
-          "texture": "#wood"
-        },
-        "west": {
-          "texture": "#wood"
-        },
-        "up": {
-          "texture": "#wood"
-        },
-        "down": {
-          "texture": "#wood"
-        }
-      },
-      "rotation": {
-        "origin": [
-          8.2,
-          12.6,
-          10.725
-        ],
-        "axis": "z",
-        "angle": 45
-      }
-    },
-    {
-      "name": "small_gear_hub_a",
-      "from": [
-        7.52,
-        11.92,
-        11.2
-      ],
-      "to": [
-        8.88,
-        13.28,
-        11.7
-      ],
-      "faces": {
-        "north": {
-          "texture": "#andesite"
-        },
-        "east": {
-          "texture": "#andesite"
-        },
-        "south": {
-          "texture": "#andesite"
-        },
-        "west": {
-          "texture": "#andesite"
-        },
-        "up": {
-          "texture": "#andesite"
-        },
-        "down": {
-          "texture": "#andesite"
-        }
-      }
-    },
-    {
-      "name": "spine_gear_disc0",
-      "from": [
-        1.6,
-        7.35,
-        6.3
-      ],
-      "to": [
-        2.5,
-        8.65,
-        9.7
-      ],
-      "faces": {
-        "north": {
-          "texture": "#wood"
-        },
-        "east": {
-          "texture": "#wood"
-        },
-        "south": {
-          "texture": "#wood"
-        },
-        "west": {
-          "texture": "#wood"
-        },
-        "up": {
-          "texture": "#wood"
-        },
-        "down": {
-          "texture": "#wood"
-        }
-      }
-    },
-    {
-      "name": "spine_gear_tooth0",
-      "from": [
-        1.6,
-        7.65,
-        5.7
-      ],
-      "to": [
-        2.25,
-        8.35,
-        10.3
-      ],
-      "faces": {
-        "north": {
-          "texture": "#wood"
-        },
-        "east": {
-          "texture": "#wood"
-        },
-        "south": {
-          "texture": "#wood"
-        },
-        "west": {
-          "texture": "#wood"
-        },
-        "up": {
-          "texture": "#wood"
-        },
-        "down": {
-          "texture": "#wood"
-        }
-      }
-    },
-    {
-      "name": "spine_gear_disc1",
-      "from": [
-        1.6,
-        6.3,
-        7.35
-      ],
-      "to": [
-        2.5,
-        9.7,
-        8.65
-      ],
-      "faces": {
-        "north": {
-          "texture": "#wood"
-        },
-        "east": {
-          "texture": "#wood"
-        },
-        "south": {
-          "texture": "#wood"
-        },
-        "west": {
-          "texture": "#wood"
-        },
-        "up": {
-          "texture": "#wood"
-        },
-        "down": {
-          "texture": "#wood"
-        }
-      }
-    },
-    {
-      "name": "spine_gear_tooth1",
-      "from": [
-        1.6,
-        5.7,
-        7.65
-      ],
-      "to": [
-        2.25,
-        10.3,
-        8.35
-      ],
-      "faces": {
-        "north": {
-          "texture": "#wood"
-        },
-        "east": {
-          "texture": "#wood"
-        },
-        "south": {
-          "texture": "#wood"
-        },
-        "west": {
-          "texture": "#wood"
-        },
-        "up": {
-          "texture": "#wood"
-        },
-        "down": {
-          "texture": "#wood"
-        }
-      }
-    },
-    {
-      "name": "spine_gear_disc2",
-      "from": [
-        1.6,
-        7.35,
-        6.3
-      ],
-      "to": [
-        2.5,
-        8.65,
-        9.7
-      ],
-      "faces": {
-        "north": {
-          "texture": "#wood"
-        },
-        "east": {
-          "texture": "#wood"
-        },
-        "south": {
-          "texture": "#wood"
-        },
-        "west": {
-          "texture": "#wood"
-        },
-        "up": {
-          "texture": "#wood"
-        },
-        "down": {
-          "texture": "#wood"
-        }
-      },
-      "rotation": {
-        "origin": [
-          2.05,
-          8,
-          8
-        ],
-        "axis": "x",
-        "angle": 45
-      }
-    },
-    {
-      "name": "spine_gear_tooth2",
-      "from": [
-        1.6,
-        7.65,
-        5.7
-      ],
-      "to": [
-        2.25,
-        8.35,
-        10.3
-      ],
-      "faces": {
-        "north": {
-          "texture": "#wood"
-        },
-        "east": {
-          "texture": "#wood"
-        },
-        "south": {
-          "texture": "#wood"
-        },
-        "west": {
-          "texture": "#wood"
-        },
-        "up": {
-          "texture": "#wood"
-        },
-        "down": {
-          "texture": "#wood"
-        }
-      },
-      "rotation": {
-        "origin": [
-          1.925,
-          8,
-          8
-        ],
-        "axis": "x",
-        "angle": 45
-      }
-    },
-    {
-      "name": "spine_gear_disc3",
-      "from": [
-        1.6,
-        6.3,
-        7.35
-      ],
-      "to": [
-        2.5,
-        9.7,
-        8.65
-      ],
-      "faces": {
-        "north": {
-          "texture": "#wood"
-        },
-        "east": {
-          "texture": "#wood"
-        },
-        "south": {
-          "texture": "#wood"
-        },
-        "west": {
-          "texture": "#wood"
-        },
-        "up": {
-          "texture": "#wood"
-        },
-        "down": {
-          "texture": "#wood"
-        }
-      },
-      "rotation": {
-        "origin": [
-          2.05,
-          8,
-          8
-        ],
-        "axis": "x",
-        "angle": 45
-      }
-    },
-    {
-      "name": "spine_gear_tooth3",
-      "from": [
-        1.6,
-        5.7,
-        7.65
-      ],
-      "to": [
-        2.25,
-        10.3,
-        8.35
-      ],
-      "faces": {
-        "north": {
-          "texture": "#wood"
-        },
-        "east": {
-          "texture": "#wood"
-        },
-        "south": {
-          "texture": "#wood"
-        },
-        "west": {
-          "texture": "#wood"
-        },
-        "up": {
-          "texture": "#wood"
-        },
-        "down": {
-          "texture": "#wood"
-        }
-      },
-      "rotation": {
-        "origin": [
-          1.925,
-          8,
-          8
-        ],
-        "axis": "x",
-        "angle": 45
-      }
-    },
-    {
-      "name": "spine_axle",
-      "from": [
-        1.2,
-        7.4,
-        7.4
-      ],
-      "to": [
-        1.6,
-        8.6,
-        8.6
-      ],
-      "faces": {
-        "north": {
-          "texture": "#andesite"
-        },
-        "east": {
-          "texture": "#andesite"
-        },
-        "south": {
-          "texture": "#andesite"
-        },
-        "west": {
-          "texture": "#andesite"
-        },
-        "up": {
-          "texture": "#andesite"
-        },
-        "down": {
-          "texture": "#andesite"
+          "uv": [
+            6.5,
+            7.5,
+            7.0,
+            9.5
+          ],
+          "texture": "#binding"
         }
       }
     }
   ],
-  "gui_light": "side",
   "display": {
-    "thirdperson_righthand": {
-      "rotation": [
-        90,
-        270,
-        0
-      ],
-      "translation": [
-        0,
-        -2,
-        2
-      ],
-      "scale": [
-        0.375,
-        0.375,
-        0.375
-      ]
-    },
-    "thirdperson_lefthand": {
-      "rotation": [
-        90,
-        270,
-        0
-      ],
-      "translation": [
-        0,
-        -2,
-        2
-      ],
-      "scale": [
-        0.375,
-        0.375,
-        0.375
-      ]
-    },
     "firstperson_righthand": {
       "rotation": [
-        -137,
-        -80,
-        90
+        20,
+        -57,
+        9
       ],
       "translation": [
-        -4.25,
-        2,
-        -3.75
+        -2.5,
+        3.75,
+        -4.9
       ],
       "scale": [
-        0.5,
-        0.5,
-        0.5
+        0.52,
+        0.52,
+        0.52
       ]
     },
     "firstperson_lefthand": {
       "rotation": [
-        -137,
-        -80,
-        -90
+        20,
+        -57,
+        9
       ],
       "translation": [
-        4.25,
-        2,
-        -3.25
+        -2.5,
+        3.75,
+        -4.9
       ],
       "scale": [
-        0.5,
-        0.5,
+        0.52,
+        0.52,
+        0.52
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        -90,
+        26,
+        167
+      ],
+      "translation": [
+        0.8,
+        2.2,
         0.5
+      ],
+      "scale": [
+        0.46,
+        0.46,
+        0.46
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        -90,
+        26,
+        167
+      ],
+      "translation": [
+        0.8,
+        2.2,
+        0.5
+      ],
+      "scale": [
+        0.46,
+        0.46,
+        0.46
       ]
     },
     "ground": {
       "rotation": [
-        -89,
-        90,
-        0
+        -90,
+        0,
+        15
       ],
       "translation": [
         0,
         0,
-        -4
-      ],
-      "scale": [
-        0.375,
-        0.375,
-        0.375
-      ]
-    },
-    "head": {
-      "rotation": [
-        0,
-        90,
-        -90
-      ],
-      "translation": [
-        4,
-        8.5,
         0
       ],
       "scale": [
@@ -2061,7 +1118,41 @@
     "fixed": {
       "rotation": [
         0,
-        90,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        -4.5
+      ],
+      "scale": [
+        0.74,
+        0.74,
+        0.74
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        12,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "gui": {
+      "rotation": [
+        18,
+        -24,
         0
       ],
       "translation": [
@@ -2070,9 +1161,9 @@
         0
       ],
       "scale": [
-        0.5,
-        0.5,
-        0.5
+        0.86,
+        0.86,
+        0.86
       ]
     }
   }
